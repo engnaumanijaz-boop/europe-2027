@@ -1,0 +1,443 @@
+/* N&N Europe: European rail signage, tickets and departure boards. Rules and tokens: DESIGN.md. */
+:root {
+  --bg: #0f1424;
+  --surface: #171d31;
+  --line: #2a3350;
+  --ink: #eef1f7;
+  --ink-2: #b3bccd;
+  --ink-3: #8a95ab;
+  --ok: #3ccf86;
+  --calm: #4cc3d9;
+  --warn: #ffa24c;
+  --quiet: #8a95ab;
+  --signal-edge: #ffcc00; /* outline for yellow marks; dark ink in light themes, where yellow on pale grey vanishes */
+  /* Same in both themes: the sign, the signal yellow and the board are "hardware". */
+  --sign: #1f3c88;
+  --signal: #ffcc00;
+  --on-signal: #111111;
+  --board: #05070d;
+  --r: 6px;
+  --r-tag: 3px;
+  --tap: 48px;
+  --pad: 18px;
+  --display: "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, Bahnschrift, "Arial Narrow", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, "Roboto Mono", "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #eef1f6; --surface: #ffffff; --line: #d3d9e4;
+  --ink: #0f1424; --ink-2: #3c465c; --ink-3: #5a6479;
+  --ok: #11804a; --calm: #0a6f86; --warn: #a64f00; --quiet: #5a6479; --signal-edge: #0f1424;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] {
+    --bg: #eef1f6; --surface: #ffffff; --line: #d3d9e4;
+    --ink: #0f1424; --ink-2: #3c465c; --ink-3: #5a6479;
+    --ok: #11804a; --calm: #0a6f86; --warn: #a64f00; --quiet: #5a6479; --signal-edge: #0f1424;
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100dvh; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 var(--sans); -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(66px + env(safe-area-inset-bottom));
+}
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+p { margin: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+/* ---------- station sign (header) ---------- */
+.sign { position: relative; background: var(--sign); color: #fff; padding: calc(env(safe-area-inset-top) + 10px) 10px 10px; }
+.sign-btn {
+  display: flex; flex-direction: column; align-items: flex-start; width: 100%;
+  background: none; color: #fff; text-align: left;
+  border: 2px solid rgba(255, 255, 255, .92); border-radius: var(--r);
+  padding: 0 14px 12px;
+}
+.sign-top {
+  display: flex; align-items: center; min-height: 42px; padding-right: 44px;
+  font: 600 14px/1.2 var(--display); letter-spacing: .08em; text-transform: uppercase; opacity: .92;
+}
+.sign-name {
+  display: inline-block; white-space: nowrap; font: 700 64px/1.08 var(--display);
+  text-transform: uppercase; letter-spacing: .01em; padding-top: .04em;
+}
+.sign-sub { margin-top: 2px; font-size: 15px; opacity: .88; }
+.sign-gear {
+  position: absolute; top: calc(env(safe-area-inset-top) + 11px); right: 12px;
+  width: 48px; height: 44px; display: grid; place-items: center;
+  background: none; border: 0; color: #fff; border-radius: var(--r);
+}
+
+.banner { background: var(--signal); color: var(--on-signal); padding: 4px var(--pad); font-size: 15px; }
+.banner p { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.banner button { flex: none; background: none; color: var(--on-signal); border: 2px solid var(--on-signal); border-radius: var(--r); padding: 6px 12px; font-weight: 700; min-height: 44px; }
+
+/* ---------- page ---------- */
+.view { max-width: 640px; margin: 0 auto; padding: 4px var(--pad) 28px; }
+.view:focus { outline: none; }
+
+.label {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin: 30px 0 4px; padding-top: 10px; border-top: 2px solid var(--ink);
+  font: 700 14px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase;
+}
+.label small { font: 500 14px/1.2 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-3); text-align: right; }
+.view > .label:first-child, .view > .block:first-child > .label:first-child { margin-top: 18px; }
+
+.intro { color: var(--ink-2); margin: 10px 0 4px; }
+.hint { color: var(--ink-3); font-size: 14px; margin: 12px 0; }
+.empty { padding: 16px 0; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+.empty.warn { color: var(--warn); font-weight: 600; }
+.muted { color: var(--ink-3); }
+.small { font-size: 14px; }
+.display { font: 700 44px/1.05 var(--display); text-transform: uppercase; margin: 28px 0 8px; }
+.notice p { margin: 10px 0 12px; }
+
+/* ---------- tags ---------- */
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 600 14px/1.2 var(--sans); color: var(--ink); white-space: nowrap; }
+.tag::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 1px; background: var(--quiet); }
+.t-ok::before { background: var(--ok); }
+.t-calm::before { background: var(--calm); }
+.t-warn::before { background: var(--warn); }
+.pick {
+  display: inline-block; margin-right: 8px; padding: 3px 6px 2px; border-radius: var(--r-tag);
+  background: var(--signal); color: var(--on-signal);
+  font: 700 12px/1.1 var(--display); letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px;
+}
+
+/* ---------- controls ---------- */
+.controls { display: grid; gap: 8px; margin: 14px 0 6px; }
+.seg { display: flex; overflow-x: auto; scrollbar-width: none; border: 1.5px solid var(--line); border-radius: var(--r); }
+.seg::-webkit-scrollbar { display: none; }
+.seg button {
+  flex: 1 0 auto; min-height: var(--tap); padding: 0 14px; background: none; border: 0;
+  border-left: 1.5px solid var(--line); color: var(--ink-2); font-weight: 600; font-size: 15px; white-space: nowrap;
+}
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg.wrap { flex-wrap: wrap; gap: 6px; border: 0; overflow: visible; }
+.seg.wrap button { flex: 0 0 auto; border: 1.5px solid var(--line); border-radius: var(--r); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); padding: 0 18px;
+  background: none; color: var(--ink); border: 2px solid var(--ink-2); border-radius: var(--r);
+  font-weight: 700; font-size: 16px; text-align: center; text-decoration: none;
+}
+.btn.primary { background: var(--signal); border-color: var(--signal-edge); color: var(--on-signal); }
+.btn.wide { width: 100%; margin-top: 18px; }
+.btn:active, .tab:active, .row-link:active { transform: translateY(1px); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 6px; }
+.actions .primary { grid-column: 1 / -1; }
+.actions .btn:only-child { grid-column: 1 / -1; }
+
+.row-link {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; width: 100%; min-height: 56px;
+  margin: 18px 0 0; padding: 12px 0; background: none; color: var(--ink); text-align: left; font-weight: 600;
+  border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.row-link b { font: 700 24px/1 var(--display); font-variant-numeric: tabular-nums; }
+.row-link .go { grid-column: 1 / -1; color: var(--ink-3); font-weight: 400; font-size: 14px; }
+.row-link .segs { grid-column: 1 / -1; }
+.segs, .segs-bar { display: flex; gap: 3px; }
+.segs i, .segs-bar i { flex: 1; height: 8px; border-radius: 1px; background: var(--line); }
+.segs i.on, .segs-bar i.on { background: var(--signal); border: 1.5px solid var(--signal-edge); }
+.segs-bar { margin: 10px 0 2px; }
+
+/* ---------- timetable rows (plan, to-dos, bookings) ---------- */
+.timetable { list-style: none; margin: 0; padding: 0; }
+.timetable li { display: grid; grid-template-columns: 74px 1fr auto; gap: 2px 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.timetable time { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+/* A day with no times at all: drop the empty time column instead of indenting every row. */
+.timetable.untimed li { grid-template-columns: 1fr; }
+.timetable.untimed time { display: none; }
+.timetable li > span small { display: block; margin-top: 2px; color: var(--ink-3); font-size: 14px; }
+.timetable li > span small a { font-weight: 600; color: var(--ink-2); }
+.timetable li.past, .timetable li.past time { color: var(--ink-3); }
+.timetable li.next time, .timetable li.soon time {
+  justify-self: start; padding: 1px 6px; border-radius: var(--r-tag); background: var(--signal); color: var(--on-signal);
+}
+.timetable li.late time { color: var(--warn); }
+/* Bookings: a short date column, and the status column capped so a long status ("No booking
+   needed") wraps onto two lines instead of squeezing the name on a 320px phone. A long web
+   address may break anywhere rather than push the row past the screen edge. */
+.timetable.bookings li { grid-template-columns: 58px 1fr fit-content(6.5em); }
+.timetable li > span { min-width: 0; overflow-wrap: anywhere; }
+.timetable .tag { align-self: center; white-space: normal; }
+.budget { margin: 14px 0 0; font-size: 15px; }
+.budget .k { display: block; margin-bottom: 2px; }
+.budget small { display: block; color: var(--ink-3); font-size: 14px; }
+.k {
+  margin-right: 6px; color: var(--ink-3);
+  font: 600 13px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase;
+}
+
+/* ---------- place rows ---------- */
+.list { margin-top: 4px; }
+.place { padding: 16px 0 4px; border-bottom: 1px solid var(--line); }
+.place-head { display: flex; gap: 12px; align-items: flex-start; }
+.place-title { flex: 1; min-width: 0; }
+.place h3 { margin: 0; font: 700 19px/1.3 var(--sans); }
+.meta { margin-top: 4px; color: var(--ink-3); font-size: 14px; }
+.halal-line { margin-top: 8px; }
+.reason { margin-top: 8px; color: var(--ink-2); }
+.details { margin: 10px 0 0; }
+.details div { display: grid; grid-template-columns: 88px 1fr; gap: 12px; padding: 8px 0; border-top: 1px dashed var(--line); }
+.details dt { padding-top: 2px; color: var(--ink-3); font: 600 13px/1.3 var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.details dd { margin: 0; font-size: 15px; }
+.links { display: flex; flex-wrap: wrap; margin: 4px 0 0 -10px; }
+.links a {
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 10px;
+  font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+.links a.src { color: var(--ink-3); font-weight: 400; font-size: 14px; }
+.tick { position: relative; flex: none; width: var(--tap); height: var(--tap); margin-top: -8px; background: none; border: 2px solid var(--ink-2); border-radius: var(--r); }
+.tick[aria-pressed="true"] { background: var(--signal); border-color: var(--signal-edge); }
+.tick[aria-pressed="true"]::after {
+  content: ""; position: absolute; left: 16px; top: 8px; width: 9px; height: 18px;
+  border: solid var(--on-signal); border-width: 0 4px 4px 0; transform: rotate(45deg);
+}
+.place.done h3 { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 2px; }
+.place.done .reason, .place.done .details, .place.done .halal-line { display: none; }
+
+/* ---------- tickets ---------- */
+.ticket { position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); margin-top: 12px; }
+.ticket-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px 0;
+  color: var(--ink-2); font: 600 14px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase;
+}
+.ticket-head .tag { font: 600 14px/1.2 var(--sans); letter-spacing: 0; text-transform: none; }
+.ticket-title { margin: 4px 16px 0; font: 700 20px/1.25 var(--sans); }
+.route { list-style: none; margin: 14px 0 16px; padding: 0 16px 0 10px; }
+.route li { display: grid; grid-template-columns: 50px 1fr; column-gap: 10px; }
+.route .t { padding: 2px 0; text-align: right; font-weight: 700; font-size: 15px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.route .n { position: relative; padding: 2px 0 4px 26px; }
+.route .n::after { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; border-left: 3px solid var(--ink-2); }
+.route .stn:first-child .n::after { top: 12px; }
+.route .stn:last-child .n::after { bottom: calc(100% - 12px); }
+.route .stn .n::before {
+  content: ""; position: absolute; z-index: 1; left: 0; top: 6px; width: 15px; height: 15px;
+  background: var(--surface); border: 3px solid var(--ink); border-radius: 2px;
+}
+.route .stn b { font: 700 19px/1.3 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.route .stn small { display: block; color: var(--ink-3); font-size: 14px; }
+.route .run .n { padding-top: 4px; padding-bottom: 6px; color: var(--ink-3); font-size: 14px; }
+.route .now .n::before { background: var(--signal); border-color: var(--signal-edge); }
+.route .now small { color: var(--ink); font-weight: 700; }
+.route .run.now .n { color: var(--ink); font-weight: 700; }
+.route .run.now .n::after { border-left-color: var(--signal); border-left-width: 5px; left: 5px; }
+.perf { position: relative; margin: 0 14px; border-top: 2px dashed var(--line); }
+.perf::before, .perf::after {
+  content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--line);
+}
+.perf::before { left: -25px; }
+.perf::after { right: -25px; }
+.ticket-foot { padding: 12px 16px 14px; font-size: 15px; }
+.ticket-foot p + p { margin-top: 6px; }
+.ticket-foot a { font-weight: 700; }
+.ticket-foot .note { color: var(--ink-2); }
+.pax { padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--line); }
+.ticket-foot p.pax { margin-top: 10px; }
+
+/* the whole trip as one ticket, with the countdown on the stub */
+.trip-ticket { display: grid; grid-template-columns: 1fr 104px; margin-top: 18px; }
+.tt-main { min-width: 0; padding-bottom: 14px; }
+/* city names on one row, the whole route as a rail line underneath: one square per stop */
+.tt-route { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 0 10px; margin: 12px 16px 0; }
+.tt-route b { font: 700 clamp(22px, 7vw, 32px)/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.tt-route b:first-child { grid-area: 1 / 1; }
+.tt-route b:last-child { grid-area: 1 / 2; }
+.tt-route i { grid-area: 2 / 1 / 3 / 3; display: flex; justify-content: space-between; align-items: center; height: 4px; margin: 14px 0 6px; background: var(--ink-2); }
+.tt-route i::before, .tt-route i::after, .tt-route s { content: ""; width: 12px; height: 12px; background: var(--surface); border: 3px solid var(--ink-2); border-radius: 2px; }
+.tt-route i::before, .tt-route i::after { background: var(--ink); border-color: var(--ink); }
+.tt-dates { margin: 10px 16px 0; color: var(--ink-2); font-size: 15px; }
+.tt-dates span { display: block; }
+.trip-ticket .pax { margin: 12px 16px 0; }
+.trip-ticket .pax .k { display: block; margin-bottom: 2px; }
+.tt-stub {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 6px;
+  background: var(--signal); color: var(--on-signal); border-left: 2px dashed var(--on-signal); text-align: center;
+}
+.tt-stub b { font: 700 56px/1 var(--display); font-variant-numeric: tabular-nums; }
+.tt-stub span { margin-top: 6px; font: 700 13px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+
+/* tickets folded in the Trip tab */
+.folds { margin-top: 4px; }
+.fold { border-bottom: 1px solid var(--line); }
+.fold summary { list-style: none; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; min-height: 56px; cursor: pointer; }
+.fold summary::-webkit-details-marker { display: none; }
+.f-date { color: var(--ink-3); font: 600 13px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+.f-date::before { content: "▸ "; }
+.fold[open] .f-date::before { content: "▾ "; }
+.f-route { grid-column: 1; font-weight: 700; }
+.f-time { grid-column: 1; color: var(--ink-2); font-size: 14px; font-variant-numeric: tabular-nums; }
+.fold summary .tag { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.fold .ticket { margin: 0 0 14px; }
+.fold.past summary { opacity: .6; }
+
+/* ---------- where we stay ---------- */
+.stay-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-top: 12px; }
+.stay h3 { margin: 0; font: 700 21px/1.25 var(--sans); }
+.stay-head .tag { margin-top: 4px; }
+.addr { margin-top: 6px; color: var(--ink-2); }
+.notes { margin: 10px 0 0; padding-left: 18px; color: var(--ink-2); }
+.notes li { margin: 4px 0; }
+
+/* ---------- departure board (prayer) ---------- */
+.board { display: block; width: 100%; margin-top: 18px; background: var(--board); color: var(--signal); border: 0; border-radius: var(--r); font-family: var(--mono); text-align: left; }
+.board-row { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "k in" "name time"; gap: 4px 12px; padding: 12px 14px; }
+.board-row .b-k { grid-area: k; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.board-row .b-in { grid-area: in; font-size: 13px; text-align: right; }
+.board-row .b-name { grid-area: name; font-size: 26px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.board-row .b-time { grid-area: time; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.board-head { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid rgba(255, 204, 0, .25); }
+.board-list { list-style: none; margin: 0; padding: 4px 0; }
+.board-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: baseline; padding: 10px 14px; font-size: 22px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.board-list li + li { border-top: 1px solid rgba(255, 204, 0, .14); }
+.board-list .b-in { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.board-list time { font-variant-numeric: tabular-nums; }
+.board-list li.sun { font-size: 17px; color: rgba(255, 204, 0, .62); }
+.board-list li.past { color: rgba(255, 204, 0, .45); }
+.board-list li.next { background: var(--signal); color: var(--on-signal); }
+
+.qibla { text-align: center; padding: 6px 0 2px; }
+.qibla-deg { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 8px 0; }
+.qibla-deg b { font: 700 64px/1 var(--display); font-variant-numeric: tabular-nums; }
+.qibla-deg span { color: var(--ink-3); }
+.qibla .btn { width: 100%; }
+.compass-msg { min-height: 1.5em; margin: 6px 0; font-weight: 700; font-size: 18px; }
+.compass { position: relative; width: 240px; height: 240px; margin: 12px auto; }
+.compass .dial { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--ink); transition: transform .15s linear; }
+.compass .dial span { position: absolute; left: 50%; transform: translateX(-50%); font: 700 18px/1 var(--display); color: var(--ink-3); }
+.compass .dial .n { top: 10px; color: var(--ink); }
+.compass .dial .s { bottom: 10px; }
+.compass .dial .e, .compass .dial .w { top: 50%; transform: translateY(-50%); left: auto; }
+.compass .dial .e { right: 12px; }
+.compass .dial .w { left: 12px; }
+.compass .needle { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transition: transform .15s linear; }
+.compass .needle::before { content: ""; position: absolute; left: -9px; top: -98px; border: 9px solid transparent; border-bottom: 94px solid var(--ink); border-top: 0; }
+.compass .needle::after { content: ""; position: absolute; left: -12px; top: -124px; width: 24px; height: 24px; border-radius: var(--r-tag); background: var(--signal); border: 3px solid var(--ink); }
+.compass .hub { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: var(--ink); }
+
+/* ---------- route line (Trip tab, city picker) ---------- */
+.routeline { list-style: none; margin: 6px 0 0; padding: 0; }
+.routeline li { position: relative; }
+.routeline li::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; border-left: 4px solid var(--ink-2); }
+.routeline li:first-child::before { top: 22px; }
+.routeline li:last-child::before { bottom: calc(100% - 22px); }
+.routeline button {
+  position: relative; display: grid; gap: 1px; width: 100%; min-height: 56px; padding: 10px 0 10px 36px;
+  background: none; border: 0; color: var(--ink); text-align: left;
+}
+.routeline button::before {
+  content: ""; position: absolute; left: 2px; top: 14px; width: 18px; height: 18px;
+  background: var(--bg); border: 4px solid var(--ink); border-radius: 2px;
+}
+.routeline li.past button::before { background: var(--ink-2); border-color: var(--ink-2); }
+.routeline li.here button::before { background: var(--signal); border-color: var(--signal-edge); }
+.routeline button[aria-pressed="true"]::after {
+  content: "Showing"; position: absolute; right: 0; top: 14px; padding: 3px 6px 2px; border-radius: var(--r-tag);
+  background: var(--ink); color: var(--bg); font: 700 12px/1.1 var(--display); letter-spacing: .1em; text-transform: uppercase;
+}
+.rl-name b { font: 700 23px/1.15 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.rl-name span { margin-left: 8px; color: var(--ink-3); font-size: 14px; }
+.rl-when { color: var(--ink-2); font-size: 14px; }
+.rl-hotel { color: var(--ink-3); font-size: 14px; }
+
+/* ---------- phrasebook (Eat, Pray) ---------- */
+.phrasebook { margin-top: 14px; border-top: 1px solid var(--line); }
+.phrases { list-style: none; margin: 0 0 8px; padding: 0; }
+.phrases li + li { border-top: 1px dashed var(--line); }
+.phrases button { display: grid; gap: 3px; width: 100%; min-height: 56px; padding: 10px 0; background: none; border: 0; color: var(--ink); text-align: left; }
+.phrases b { font-size: 17px; line-height: 1.35; }
+.phrases span { color: var(--ink-3); font-size: 14px; }
+
+/* ---------- emergency and money (Trip) ---------- */
+.sos { min-height: 56px; font-size: 20px; }
+/* numbers line up in one column across rows (subgrid); older browsers stack number above label */
+.calls { display: grid; grid-template-columns: max-content 1fr; column-gap: 14px; list-style: none; margin: 10px 0 0; padding: 0; }
+.calls li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; border-bottom: 1px solid var(--line); }
+.calls a {
+  display: inline-flex; align-items: center; min-height: 48px; white-space: nowrap;
+  font: 700 20px/1.2 var(--display); font-variant-numeric: tabular-nums;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
+}
+.calls span { padding: 6px 0; color: var(--ink-2); font-size: 15px; }
+.embassy { margin-top: 18px; padding-top: 12px; border-top: 2px solid var(--line); }
+.embassy h3, h3.country { margin: 0; font: 700 19px/1.3 var(--sans); }
+h3.country { margin: 14px 0 0; }
+.emergency .fold { margin-top: 14px; border-top: 1px solid var(--line); }
+.conv { display: grid; gap: 10px; margin-top: 12px; }
+.conv .field { margin: 0; }
+.conv input { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.conv-out { font: 700 36px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+
+/* ---------- sheet, fields, toast ---------- */
+.sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(5, 7, 13, .62); }
+.sheet .panel {
+  width: 100%; max-width: 640px; max-height: 88dvh; overflow-y: auto; background: var(--bg);
+  border-top: 6px solid var(--sign); border-radius: var(--r) var(--r) 0 0;
+  padding: 4px var(--pad) calc(22px + env(safe-area-inset-bottom));
+}
+.sheet .panel > .label:first-child { margin-top: 14px; }
+.option {
+  display: grid; gap: 2px; width: 100%; min-height: 56px; margin: 12px 0 4px; padding: 10px 14px;
+  background: none; color: var(--ink); text-align: left; border: 2px solid var(--line); border-radius: var(--r);
+}
+.option span { color: var(--ink-3); font-size: 14px; }
+.option[aria-pressed="true"] { border-color: var(--ink); }
+.field { display: grid; gap: 6px; margin: 14px 0; }
+.field > span { color: var(--ink-3); font: 600 13px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+select, input { width: 100%; min-height: var(--tap); padding: 0 12px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); border-radius: var(--r); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two .field { margin: 8px 0; }
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 70;
+  display: flex; align-items: center; gap: 12px; max-width: calc(100% - 32px); padding: 10px 14px;
+  background: var(--ink); color: var(--bg); border-radius: var(--r); font-weight: 600;
+}
+.toast button { min-height: 44px; padding: 0 14px; background: var(--signal); color: var(--on-signal); border: 0; border-radius: var(--r-tag); font-weight: 700; }
+
+/* ---------- tab bar ---------- */
+.tabbar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 4px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); background: var(--board); border-top: 1px solid #1c2236;
+}
+.tab {
+  flex: 1 1 0; min-width: 0; min-height: 50px; padding: 0 2px; background: none; color: #c9cfdb; border: 0; border-radius: var(--r);
+  font: 700 clamp(11px, 3.4vw, 15px)/1 var(--display); letter-spacing: .04em; text-transform: uppercase;
+}
+.tab[aria-current="page"] { background: var(--signal); color: var(--on-signal); }
+
+/* ---------- map, taxi ---------- */
+/* isolation keeps Leaflet's own z-indexes (400-1000) inside the map, under the tab bar and sheets */
+.map { isolation: isolate; height: 58vh; min-height: 320px; margin: 12px 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); }
+.leaflet-container { background: var(--surface); font: 14px var(--sans); }
+.leaflet-popup-content { font-size: 15px; }
+
+.taxi {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; gap: 18px; overflow-y: auto;
+  padding: calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px);
+  background: #000; color: #fff;
+}
+.taxi .ask { font-size: 24px; color: #ffcc00; }
+.taxi .hname { font: 700 40px/1.1 var(--sans); }
+.taxi .addr { font-size: 34px; line-height: 1.2; color: #fff; }
+.taxi .phone { font-size: 26px; color: #bbb; }
+.taxi .say { font: 700 36px/1.2 var(--sans); }
+.taxi .en { font-size: 20px; color: #bbb; }
+.taxi .btn { margin-top: auto; color: #fff; border-color: #777; }
+
+@media (prefers-reduced-motion: reduce) {
+  .compass .dial, .compass .needle { transition: none; }
+}
