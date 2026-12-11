@@ -166,6 +166,12 @@ p { margin: 0; }
   justify-self: start; padding: 1px 6px; border-radius: var(--r-tag); background: var(--signal); color: var(--on-signal);
 }
 .timetable li.late time { color: var(--warn); }
+/* To-dos: the tick sits in the right-hand column; ticked ones fold away under "Done". */
+.todos li { align-items: center; }
+.todos .tick { margin-top: 0; }
+.todos li.done > span, .todos li.done time { color: var(--ink-3); }
+.todos li.done > span { text-decoration: line-through; text-decoration-thickness: 2px; }
+.todo-done { margin-top: 8px; }
 /* Bookings: a short date column, and the status column capped so a long status ("No booking
    needed") wraps onto two lines instead of squeezing the name on a 320px phone. A long web
    address may break anywhere rather than push the row past the screen edge. */
