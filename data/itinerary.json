@@ -394,10 +394,10 @@
   ],
 
   "todo": [
-    { "due": "2027-01-01", "what": "Shorten the Grindelwald hotel to 3 nights (2–5 Feb)", "note": "Free cancellation until 3 Jan." },
-    { "due": "2027-01-21", "what": "Pay the Venice hotel", "note": "Free cancellation until 23 Jan." },
-    { "what": "Shorten the Rome hotel to 3 nights (27–30 Jan)", "note": "It was first booked for 26–30 Jan." },
-    { "what": "Travel insurance, 27 Jan – 13 Feb", "note": "Must cover Switzerland and paragliding." },
-    { "what": "Confirm the Paris departure airport, Orly or CDG" }
+    { "id": "shorten-grindelwald", "due": "2027-01-01", "what": "Shorten the Grindelwald hotel to 3 nights (2–5 Feb)", "note": "Free cancellation until 3 Jan." },
+    { "id": "pay-venice", "due": "2027-01-21", "what": "Pay the Venice hotel", "note": "Free cancellation until 23 Jan." },
+    { "id": "shorten-rome", "what": "Shorten the Rome hotel to 3 nights (27–30 Jan)", "note": "It was first booked for 26–30 Jan." },
+    { "id": "insurance", "what": "Travel insurance, 27 Jan – 13 Feb", "note": "Must cover Switzerland and paragliding." },
+    { "id": "paris-airport", "what": "Confirm the Paris departure airport, Orly or CDG" }
   ]
 }
