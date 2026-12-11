@@ -36,6 +36,7 @@ It reports broken JSON, duplicate ids, places outside their city, unknown status
 - Transfer and booking `status`: `booked`, `paid`, `to_book`, `on_the_day` or `no_booking`.
 - Times are `HH:MM` (for example `08:09`). A transfer's `legs` list each train with `dep`, `from`, `arr`, `to` and `train`; the app uses them for "on board", "change here" and the city switch.
 - Optional per stop: `sun_note` replaces the golden-hour tip (Grindelwald has one, because the mountains hide the sun early).
+- To-dos (`todo`) are ticked off in the app, on each phone separately. Give each one an `id` so its tick survives if you reword it; delete the item here to remove it from both phones.
 - Optional per hotel: `maps_query` (a better Google Maps search when the pin is approximate) and `pin_note`.
 
 ### Places (`data/places/*.json`)

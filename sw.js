@@ -1,6 +1,6 @@
 // Service worker: offline shell + data, and a capped cache of map tiles you've viewed.
 // Bump VERSION whenever you change code/CSS so phones pick up the new version.
-const VERSION = 'v2.1.0';
+const VERSION = 'v2.2.0';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data';      // not versioned: data survives app updates
 const TILES = 'tiles';
