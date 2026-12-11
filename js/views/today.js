@@ -1,9 +1,9 @@
 // Today: the journey under way, today's plan, the next prayer, and where we sleep.
-import { esc, label, details, statusTag, ticket, gmapsDirections, telHref, shortDate, showFull } from '../ui.js';
+import { esc, label, details, statusTag, ticket, gmapsDirections, telHref, shortDate, showFull, todoList } from '../ui.js';
 import { fmtDate, nextTransfer, stopById, toHours, daysBetween } from '../trip.js';
 import { prayerTimes, sunTimes, fmtHours, NAMES, LABELS } from '../prayer.js';
 import { distanceKm } from '../geo.js';
-import { placesFor } from '../app.js';
+import { placesFor, toggleDone, render as rerender } from '../app.js';
 
 const TAXI_PHRASE = {
   IT: 'Per favore, ci porti a questo indirizzo:',
@@ -55,18 +55,12 @@ function tripTicket(state) {
 
 function dueBlock(state) {
   const { itin, ctx } = state;
-  const todos = [...(itin.todo || [])].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
   const toBook = (itin.bookings || []).filter(b => b.status === 'to_book');
-  if (!todos.length && !toBook.length) return '';
-  const rows = todos.map(t => {
-    const late = t.due && t.due < ctx.date;
-    const soon = t.due && !late && daysBetween(ctx.date, t.due) <= 14;
-    return `<li class="${late ? 'late' : soon ? 'soon' : ''}"><time>${t.due ? (late ? 'Overdue' : 'By ' + esc(shortDate(t.due))) : ''}</time>
-      <span>${esc(t.what)}${t.note ? `<small>${esc(t.note)}</small>` : ''}</span></li>`;
-  }).join('');
+  if (!itin.todo?.length && !toBook.length) return '';
+  const todos = todoList(itin, ctx.date, state.done);
   return `<section class="block">
-    ${label('Before you fly', `${todos.length} to do`)}
-    <ol class="timetable">${rows}</ol>
+    ${label('Before you fly', todos.open ? `${todos.open} to do` : 'all done')}
+    ${todos.html}
     ${toBook.length ? `<button type="button" class="row-link" data-goto="trip"><span>Still to book</span><b>${toBook.length}</b><span class="go">See all in Trip</span></button>` : ''}
   </section>`;
 }
@@ -198,11 +192,21 @@ export default {
 
   bind(root, state) {
     root.querySelectorAll('[data-taxi]').forEach(b => b.onclick = () => taxiMode(stopById(state.itin, b.dataset.taxi)));
+    bindTodos(root);
   },
 
   onTick() { return false; },
   onPos() { return true; }, // nothing on this screen depends on exact position
 };
+
+/** Tick a to-do: it moves under "Done" (saved on this phone only). */
+export function bindTodos(root) {
+  root.querySelectorAll('[data-todo]').forEach(b => b.onclick = () => {
+    toggleDone(b.dataset.todo);
+    if (b.getAttribute('aria-pressed') !== 'true' && navigator.vibrate) navigator.vibrate(15);
+    rerender();
+  });
+}
 
 function taxiMode(stop) {
   const h = stop.hotel;

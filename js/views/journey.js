@@ -1,5 +1,6 @@
 // Trip: the whole journey in one place: route, emergency numbers, money, what's still to book, every ticket, hotels.
-import { esc, label, statusTag, ticket, linkDomains, shortDate, dateRange, routeLine, gmapsDirections, gmapsSearch, telHref, segmented } from '../ui.js';
+import { esc, label, statusTag, ticket, linkDomains, shortDate, dateRange, routeLine, gmapsDirections, gmapsSearch, telHref, segmented, todoList } from '../ui.js';
+import { bindTodos } from './today.js';
 import { fmtDate, nextTransfer } from '../trip.js';
 import { saveSettings, go } from '../app.js';
 
@@ -76,13 +77,9 @@ function bookingRows(list) {
     ${statusTag(b.status)}</li>`).join('')}</ol>`;
 }
 
-function todoRows(itin, date) {
-  const todos = [...(itin.todo || [])].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
-  return `<ol class="timetable">${todos.map(t => {
-    const late = t.due && t.due < date;
-    return `<li class="${late ? 'late' : ''}"><time>${t.due ? (late ? 'Overdue' : 'By ' + esc(shortDate(t.due))) : ''}</time>
-      <span>${esc(t.what)}${t.note ? `<small>${esc(t.note)}</small>` : ''}</span></li>`;
-  }).join('')}</ol>`;
+function todoBlock(state) {
+  const todos = todoList(state.itin, state.ctx.date, state.done);
+  return label('Before you fly', todos.open ? `${todos.open} to do` : 'all done') + todos.html;
 }
 
 function ticketFolds(state) {
@@ -127,7 +124,7 @@ export default {
       <p class="hint">Tap a city to look at it. The sign at the top always shows which city you're seeing.</p>
       ${emergencyBlock(state)}
       ${moneyBlock(state)}
-      ${ctx.phase === 'before' && itin.todo?.length ? label('Before you fly', String(itin.todo.length)) + todoRows(itin, ctx.date) : ''}
+      ${ctx.phase === 'before' && itin.todo?.length ? todoBlock(state) : ''}
       ${label('Still to book', String(toBook.length))}${bookingRows(toBook)}
       ${label('Trains and flights', String(itin.transfers.length))}<div class="folds">${ticketFolds(state)}</div>
       ${label('Hotels')}<div class="list">${hotelRows(itin)}</div>
@@ -140,6 +137,7 @@ export default {
       saveSettings({ override: b.dataset.preview });
       go('today');
     });
+    bindTodos(root);
     // Converter: update in place, so the keyboard stays open while you type.
     const rates = state.itin.rates_pkr || {};
     const input = root.querySelector('#convAmt'), out = root.querySelector('#convOut');
