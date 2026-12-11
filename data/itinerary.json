@@ -1,0 +1,403 @@
+{
+  "updated": "2026-12-08",
+  "source": "Google Sheet 'Honeymoon 2027 – Itinerary & Budget', 7 Dec 2026",
+  "travellers": ["Nauman", "Noor"],
+  "arrival": { "date": "2027-01-27", "time": "15:00", "airport": "Rome Fiumicino" },
+  "departure": { "date": "2027-02-12", "time": "11:00", "airport": "Paris, Orly or CDG (to confirm)" },
+  "rates_pkr": { "EUR": 300, "CHF": 315 },
+
+  "jummah": ["2027-01-29", "2027-02-05"],
+  "jummah_notes": {
+    "2027-01-29": "Great Mosque of Rome, Viale della Moschea 85 (Parioli). From the Vatican it's about 20–25 min by taxi, and Villa Borghese is about 10 min back towards the centre, so it fits between the two. Confirm the khutbah time with the mosque: 06 808 2258.",
+    "2027-02-05": "Clash with the plan: paragliding pickup is 10:15–10:30 and the train reaches Zurich at 15:58, after Jummah time. OpenStreetMap shows no mosque near Interlaken. If you want Jummah today, the sheet's backup helps: paraglide on Thu 4 Feb instead, take the 08:17 from Grindelwald today and you reach Zurich around 11:00 (check the SBB app)."
+  },
+
+  "stops": [
+    {
+      "id": "rome", "city": "Rome", "local": "Roma", "country": "IT", "tz": "Europe/Rome",
+      "start": "2027-01-27", "end": "2027-01-30",
+      "center": [41.8986, 12.4769], "radius_km": 20,
+      "places": "data/places/rome.json",
+      "intro": "Three nights near the Pantheon, so most of this list is a walk away. The Colosseum (Thu) and the Vatican (Fri) need timed tickets.",
+      "halal_tips": "The most halal options are around Termini station (Esquilino). Pizza margherita, marinara and vegetable pizzas, and seafood pasta are safe backups almost anywhere. Avoid carbonara, amatriciana and gricia (pork cheek), and anything with salame, prosciutto, pancetta or guanciale.",
+      "hotel": {
+        "name": "Argentina Residenza Style Hotel",
+        "address": "Via di Torre Argentina 47, 00186 Roma, Italy",
+        "lat": 41.895297, "lng": 12.476447,
+        "phone": "+39 06 6880 9533",
+        "nights": "27–30 Jan, 3 nights",
+        "checkout": "Sat 30 Jan, taxi to Termini for the 07:35 train",
+        "status": "booked",
+        "notes": ["Ask for a room facing Largo Argentina."]
+      }
+    },
+    {
+      "id": "florence", "city": "Florence", "local": "Firenze", "country": "IT", "tz": "Europe/Rome",
+      "start": "2027-01-30", "end": "2027-01-30",
+      "center": [43.7731, 11.2560], "radius_km": 8,
+      "places": "data/places/florence.json",
+      "intro": "Day stop, 09:11 to 18:20. Leave the bags at Santa Maria Novella station; everything on this list is within 25 minutes' walk of it.",
+      "halal_tips": "Florence's famous schiacciata and lampredotto stalls are mostly pork or offal: skip them. There are several halal kebab, Pakistani and Middle-Eastern places around the station and San Lorenzo.",
+      "hotel": {
+        "name": "Firenze Santa Maria Novella station",
+        "address": "Piazza della Stazione, 50123 Firenze, Italy",
+        "lat": 43.7764, "lng": 11.2480,
+        "status": "day_stop",
+        "notes": ["Leave the bags in left-luggage inside the station. Check its hours on the day.", "The train to Venice leaves at 18:20."]
+      }
+    },
+    {
+      "id": "venice", "city": "Venice", "local": "Venezia", "country": "IT", "tz": "Europe/Rome",
+      "start": "2027-01-30", "end": "2027-02-01",
+      "center": [45.4380, 12.3358], "radius_km": 12,
+      "places": "data/places/venice.json",
+      "intro": "Two nights during Carnevale (23 Jan to 9 Feb 2027), so expect masks and crowds around St Mark's. The hotel is in Castello, about 6 minutes' walk east of St Mark's.",
+      "halal_tips": "Halal meat is rare in central Venice. Seafood (cicchetti, sarde in saor, risotto al nero di seppia) makes a great backup. Many cicchetti have salumi on them, so ask.",
+      "hotel": {
+        "name": "Liassidi Wellness Suites",
+        "address": "Castello 3335, 30122 Venezia, Italy",
+        "maps_query": "Liassidi Wellness Suites, Castello 3335, Venezia",
+        "lat": 45.4358, "lng": 12.3447,
+        "pin_note": "The map pin is approximate: next to Liassidi Palace at Ponte dei Greci.",
+        "phone": "+39 041 520 1229",
+        "nights": "30 Jan – 1 Feb, 2 nights",
+        "checkin": "You arrive around 21:00",
+        "checkout": "Mon 1 Feb, for the 10:48 train",
+        "status": "booked",
+        "notes": ["Suite with a private Turkish bath.", "Nearest vaporetto stop: San Zaccaria.", "Tell them you arrive around 21:00, or later if you take the 19:39 Italo."]
+      }
+    },
+    {
+      "id": "milan", "city": "Milan", "local": "Milano", "country": "IT", "tz": "Europe/Rome",
+      "start": "2027-02-01", "end": "2027-02-02",
+      "center": [45.4642, 9.1900], "radius_km": 15,
+      "places": "data/places/milan.json",
+      "intro": "One night. In at 13:15, Duomo rooftop at 14:30, aperitivo on the Navigli at 18:30. The train to Switzerland leaves at 08:09 the next morning.",
+      "halal_tips": "Milan has a large Muslim community, and halal places cluster around Via Padova, Corso Buenos Aires and Stazione Centrale.",
+      "hotel": {
+        "name": "NH Collection Milano Porta Nuova",
+        "address": "Via Melchiorre Gioia 6, 20124 Milano, Italy",
+        "lat": 45.481279, "lng": 9.191639,
+        "phone": "+39 02 62371",
+        "nights": "1–2 Feb, 1 night",
+        "checkout": "Tue 2 Feb, taxi to Milano Centrale for the 08:09 train",
+        "status": "booked",
+        "notes": ["Ask for a high floor.", "Milano Centrale is about 14 minutes on foot, so take a taxi in the morning."]
+      }
+    },
+    {
+      "id": "grindelwald", "city": "Grindelwald", "local": "Grindelwald", "country": "CH", "tz": "Europe/Zurich",
+      "start": "2027-02-02", "end": "2027-02-05",
+      "center": [46.6242, 8.0414], "radius_km": 15,
+      "places": "data/places/grindelwald.json",
+      "intro": "Three nights. Jungfraujoch on Wednesday and First on Thursday, swapped if Thursday looks clearer on the webcams. Mobile data is patchy up the mountain; this app works offline.",
+      "sun_note": "That's sunset over a flat horizon. Down in the valley the mountains hide the sun earlier; the peaks keep the last light.",
+      "halal_tips": "There are no halal restaurants in Grindelwald itself. Plan on fish, rösti, vegetarian dishes and cheese fondue. Classic fondue is made with white wine, so ask for one 'ohne Alkohol / ohne Wein'. A few places can make it with apple juice or tea. Interlaken (35 min by train) has many Indian and kebab places; ask whether the meat is halal.",
+      "hotel": {
+        "name": "Boutique Hotel Panorama",
+        "address": "Terrassenweg 141, 3818 Grindelwald, Switzerland",
+        "lat": 46.630488, "lng": 8.047639,
+        "phone": "+41 33 853 20 10",
+        "nights": "2–5 Feb, 3 nights",
+        "checkin": "From 16:00. You arrive at 12:40, so leave the bags first",
+        "checkout": "Fri 5 Feb, for the 08:17 train",
+        "status": "booked",
+        "notes": ["Breakfast included.", "No lift, and it's uphill: take a taxi from the station."]
+      }
+    },
+    {
+      "id": "interlaken", "city": "Interlaken", "local": "Interlaken", "country": "CH", "tz": "Europe/Zurich",
+      "start": "2027-02-05", "end": "2027-02-05",
+      "center": [46.6863, 7.8632], "radius_km": 6,
+      "places": "data/places/interlaken.json",
+      "intro": "Paragliding morning. Leave the bags at Interlaken Ost (try the lockers, or ask the paragliding company), then take the direct 13:59 to Zurich.",
+      "halal_tips": "Plenty of Indian and kebab places between Interlaken West and the Höhematte, a few minutes from where the paragliders land. Two are tagged halal on OpenStreetMap (Al Madina, and Napoli pizza by Interlaken West), but neither is confirmed, so ask before you order.",
+      "hotel": {
+        "name": "Interlaken Ost station",
+        "address": "3800 Interlaken, Switzerland",
+        "lat": 46.690448, "lng": 7.868996,
+        "status": "day_stop",
+        "notes": ["Bags: try the station's luggage lockers, or ask the paragliding company to hold them. Check the night before.", "Paragliding pickup 10:15–10:30.", "Train to Zurich: 13:59 from here."]
+      }
+    },
+    {
+      "id": "zurich", "city": "Zurich", "local": "Zürich", "country": "CH", "tz": "Europe/Zurich",
+      "start": "2027-02-05", "end": "2027-02-07",
+      "center": [47.3769, 8.5417], "radius_km": 15,
+      "places": "data/places/zurich.json",
+      "intro": "Two nights, three minutes' walk from the main station. Saturday is chocolate, the thermal baths and the lake.",
+      "halal_tips": "Zurich has a decent halal scene, especially around Langstrasse (Kreis 4/5) and near the main station.",
+      "hotel": {
+        "name": "Ruby Mimi Hotel",
+        "address": "Beatenplatz 4, 8001 Zürich, Switzerland",
+        "lat": 47.376168, "lng": 8.54138,
+        "phone": "+41 44 244 10 60",
+        "nights": "5–7 Feb, 2 nights",
+        "checkout": "Sun 7 Feb, for the 08:32 train",
+        "status": "booked",
+        "notes": ["Rooms are small.", "Zurich HB is about 3 minutes on foot."]
+      }
+    },
+    {
+      "id": "paris", "city": "Paris", "local": "Paris", "country": "FR", "tz": "Europe/Paris",
+      "start": "2027-02-07", "end": "2027-02-12",
+      "center": [48.8566, 2.3522], "radius_km": 35,
+      "places": "data/places/paris.json",
+      "intro": "Five nights on Île Saint-Louis. Disneyland on Mon 8, the Louvre at 09:00 on Wed 10, Versailles and the Eiffel summit on Thu 11. Flight home Fri 12 at 11:00.",
+      "halal_tips": "Paris is easy for halal: there are lots of certified butchers and restaurants, especially in the 10th, 11th, 18th and 19th arrondissements and around Belleville. Look for an AVS or Achahada certificate in the window.",
+      "hotel": {
+        "name": "Hôtel L de Lutèce – Notre-Dame",
+        "address": "65 Rue Saint-Louis en l'Île, 75004 Paris, France",
+        "lat": 48.852468, "lng": 2.354672,
+        "phone": "+33 1 43 26 23 52",
+        "nights": "7–12 Feb, 5 nights",
+        "checkout": "Fri 12 Feb, taxi at 06:45 for CDG or 07:30 for Orly",
+        "status": "booked",
+        "notes": ["Nearest metro: Pont Marie (line 7).", "Berthillon ice cream is on the same street."]
+      }
+    }
+  ],
+
+  "transfers": [
+    {
+      "date": "2027-01-27", "time": "15:00", "from": "home", "to": "rome", "mode": "flight",
+      "title": "Flight to Rome",
+      "legs": [{ "dep": "", "from": "Home", "arr": "15:00", "to": "Rome Fiumicino" }],
+      "status": "booked",
+      "note": "Taxi to the hotel: fixed €55 into central Rome, door to door. Easier than the Leonardo Express plus a taxi from Termini."
+    },
+    {
+      "date": "2027-01-30", "time": "07:35", "from": "rome", "to": "florence", "mode": "train",
+      "title": "Frecciarossa 9406",
+      "legs": [{ "dep": "07:35", "from": "Roma Termini", "arr": "09:11", "to": "Firenze S.M. Novella", "train": "Frecciarossa 9406" }],
+      "status": "to_book", "book_on": "trenitalia.com or italotreno.it",
+      "alt": "Italo 9912, 07:40 → 09:17",
+      "note": "On sale now, and fares rise closer to the date. Confirm the train number when booking."
+    },
+    {
+      "date": "2027-01-30", "time": "18:20", "from": "florence", "to": "venice", "mode": "train",
+      "title": "Frecciarossa 9428",
+      "legs": [{ "dep": "18:20", "from": "Firenze S.M. Novella", "arr": "20:34", "to": "Venezia Santa Lucia", "train": "Frecciarossa 9428" }],
+      "status": "to_book", "book_on": "trenitalia.com or italotreno.it",
+      "alt": "Italo 8922, 19:39 → 21:55 (then tell the hotel and take a water taxi)",
+      "note": "Direct. Avoid the 19:20 Frecciarossa: it needs a change at Mestre. From Santa Lucia, take the vaporetto to San Zaccaria or a water taxi."
+    },
+    {
+      "date": "2027-02-01", "time": "10:48", "from": "venice", "to": "milan", "mode": "train",
+      "title": "Frecciarossa 9724",
+      "legs": [{ "dep": "10:48", "from": "Venezia Santa Lucia", "arr": "13:15", "to": "Milano Centrale", "train": "Frecciarossa 9724" }],
+      "status": "to_book", "book_on": "trenitalia.com or italotreno.it",
+      "alt": "Italo 8978, 10:57 → 13:25",
+      "note": "Direct trains leave hourly at :48."
+    },
+    {
+      "date": "2027-02-02", "time": "08:09", "from": "milan", "to": "grindelwald", "mode": "train",
+      "title": "EC 40 via the Simplon",
+      "legs": [
+        { "dep": "08:09", "from": "Milano Centrale", "arr": "10:14", "to": "Brig", "train": "EC 40" },
+        { "dep": "10:45", "from": "Brig", "arr": "11:21", "to": "Spiez", "train": "IC 8" },
+        { "dep": "11:35", "from": "Spiez", "arr": "11:59", "to": "Interlaken Ost", "train": "IC 61" },
+        { "dep": "12:04", "from": "Interlaken Ost", "arr": "12:40", "to": "Grindelwald", "train": "R 61" }
+      ],
+      "status": "booked", "book_on": "sbb.ch",
+      "note": "Paid on sbb.ch. The confirmation email didn't list the train times, so these are the planned connections: check them in the SBB app. Show the Half Fare Cards with your passports."
+    },
+    {
+      "date": "2027-02-05", "time": "08:17", "from": "grindelwald", "to": "interlaken", "mode": "train",
+      "title": "Train to Interlaken Ost",
+      "legs": [{ "dep": "08:17", "from": "Grindelwald", "arr": "08:52", "to": "Interlaken Ost" }],
+      "status": "on_the_day", "book_on": "SBB app, with Half Fare",
+      "note": "Then leave the bags at Interlaken Ost: try the lockers, or ask the paragliding company."
+    },
+    {
+      "date": "2027-02-05", "time": "13:59", "from": "interlaken", "to": "zurich", "mode": "train",
+      "title": "IC 81, direct",
+      "legs": [{ "dep": "13:59", "from": "Interlaken Ost", "arr": "15:58", "to": "Zürich HB", "train": "IC 81" }],
+      "status": "on_the_day", "book_on": "SBB app, with Half Fare",
+      "alt": "14:29 via Bern, arrives 16:28",
+      "note": "Keep it flexible in case the weather moves the paragliding."
+    },
+    {
+      "date": "2027-02-07", "time": "08:32", "from": "zurich", "to": "paris", "mode": "train",
+      "title": "Via Geneva",
+      "legs": [
+        { "dep": "08:32", "from": "Zürich HB", "arr": "11:25", "to": "Genève", "train": "IC 1" },
+        { "dep": "12:27", "from": "Genève", "arr": "15:42", "to": "Paris Gare de Lyon", "train": "TGV" }
+      ],
+      "status": "to_book", "book_on": "sbb.ch or tgv-lyria.com",
+      "alt": "06:32 → 13:42 on the same route, or 09:32 via Lausanne → 16:23",
+      "note": "The Basel line is closed on 6–7 Feb 2027 for works, so TGV Lyria 9210 doesn't run. Book one ticket Zürich HB → Paris Gare de Lyon and pick the 08:32 via Geneva. Avoid the four-change route via Belfort. Taxi to the hotel takes about 15 min."
+    },
+    {
+      "date": "2027-02-12", "time": "11:00", "from": "paris", "to": "home", "mode": "flight",
+      "title": "Flight home",
+      "legs": [{ "dep": "11:00", "from": "Paris (Orly or CDG, to confirm)", "arr": "", "to": "Home" }],
+      "status": "booked",
+      "note": "Taxi: leave 06:45–07:00 for CDG, or 07:30 for Orly. Validate the VAT refund forms at a PABLO kiosk before check-in."
+    }
+  ],
+
+  "days": {
+    "2027-01-27": [
+      "15:00 Land at Rome Fiumicino",
+      "Taxi to the hotel: fixed €55, door to door",
+      "Evening walk: Pantheon, Piazza Navona, Trevi Fountain"
+    ],
+    "2027-01-28": [
+      "Colosseum, Roman Forum and Palatine Hill (timed entry)",
+      "Spanish Steps and Via Condotti",
+      "Evening: pasta class in Trastevere"
+    ],
+    "2027-01-29": [
+      "Vatican Museums, Sistine Chapel, St Peter's and the dome (first entry)",
+      "Villa Borghese",
+      "Evening: TramJazz dinner"
+    ],
+    "2027-01-30": [
+      "07:35 Frecciarossa 9406 from Roma Termini, arrives in Florence 09:11",
+      "Bags into left-luggage at Santa Maria Novella",
+      "Duomo, Ponte Vecchio, Oltrarno",
+      "Sunset at Piazzale Michelangelo",
+      "18:20 Frecciarossa 9428 to Venezia Santa Lucia, arrives 20:34",
+      "Vaporetto to San Zaccaria, or a water taxi to the hotel"
+    ],
+    "2027-01-31": [
+      "Carnival mask-painting workshop",
+      "St Mark's Square and the Doge's Palace",
+      "Burano by vaporetto",
+      "Private gondola at dusk"
+    ],
+    "2027-02-01": [
+      "10:48 Frecciarossa 9724 to Milano Centrale, arrives 13:15",
+      "14:30 Duomo rooftop",
+      "Galleria Vittorio Emanuele II and Via Montenapoleone",
+      "18:30 Aperitivo on the Navigli"
+    ],
+    "2027-02-02": [
+      "Taxi to Milano Centrale",
+      "08:09 EC 40 to Brig, then Spiez and Interlaken Ost, past the Simplon and Lake Thun",
+      "12:40 Arrive in Grindelwald, leave the bags at the hotel",
+      "Afternoon at First, or a walk through the village",
+      "Fondue dinner (ask for it without wine)"
+    ],
+    "2027-02-03": [
+      "Jungfraujoch, Top of Europe: go early on the Eiger Express",
+      "If Thursday looks clearer, swap today with tomorrow"
+    ],
+    "2027-02-04": [
+      "First: Cliff Walk, First Flyer, sledging",
+      "The First gondola is about 13 minutes on foot from the hotel"
+    ],
+    "2027-02-05": [
+      "08:17 Train to Interlaken Ost, arrives 08:52. Leave the bags at the station",
+      "10:15 Paragliding pickup (10:15 to 10:30)",
+      "13:59 IC 81 to Zürich HB, arrives 15:58",
+      "Evening in the old town"
+    ],
+    "2027-02-06": [
+      "Lindt Home of Chocolate",
+      "Hürlimannbad thermal baths",
+      "Bahnhofstrasse",
+      "Dinner by the lake"
+    ],
+    "2027-02-07": [
+      "08:32 IC 1 to Geneva, arrives 11:25",
+      "Coffee by the lake during the one-hour change",
+      "12:27 TGV to Paris Gare de Lyon, arrives 15:42",
+      "Taxi to the hotel, about 15 minutes",
+      "Evening: Seine cruise, then the Eiffel Tower sparkle"
+    ],
+    "2027-02-08": [
+      "RER A from Châtelet to Disneyland, about 40 minutes",
+      "Disneyland Paris, both parks. School holidays: be at the gates for opening and consider Premier Access",
+      "Evening fireworks"
+    ],
+    "2027-02-09": [
+      "Galeries Lafayette and Printemps (ask for tax-free forms)",
+      "Perfume atelier or cabaret"
+    ],
+    "2027-02-10": [
+      "09:00 Louvre, timed entry, about 3 hours. Metro from Pont Marie, line 7 to Palais-Royal",
+      "Lunch",
+      "15:00 2CV tour: Montmartre, Arc de Triomphe, Trocadéro",
+      "Jazz dinner"
+    ],
+    "2027-02-11": [
+      "08:00 Leave the hotel. Walk 15 minutes to Saint-Michel–Notre-Dame, then RER C to Versailles Château Rive Gauche (about 45 minutes)",
+      "09:00 Palace of Versailles, then the Trianon (opens 12:00) and the gardens",
+      "15:30 RER C back to Champ de Mars–Tour Eiffel",
+      "18:15 At the Eiffel Tower for security; summit at 18:30",
+      "Farewell dinner"
+    ],
+    "2027-02-12": [
+      "06:45 Taxi to CDG (or 07:30 for Orly)",
+      "Validate the VAT refund forms at a PABLO kiosk before check-in",
+      "11:00 Flight home"
+    ]
+  },
+
+  "food_budget": {
+    "note": "Lunch, dinner, coffee and snacks for two, from the Daily food tab.",
+    "days": {
+      "2027-01-27": { "amount": 50, "currency": "EUR", "note": "Arrival evening: dinner only" },
+      "2027-01-28": { "amount": 70, "currency": "EUR" },
+      "2027-01-29": { "amount": 70, "currency": "EUR" },
+      "2027-01-30": { "amount": 70, "currency": "EUR" },
+      "2027-01-31": { "amount": 70, "currency": "EUR" },
+      "2027-02-01": { "amount": 70, "currency": "EUR" },
+      "2027-02-02": { "amount": 120, "currency": "CHF" },
+      "2027-02-03": { "amount": 120, "currency": "CHF" },
+      "2027-02-04": { "amount": 120, "currency": "CHF" },
+      "2027-02-05": { "amount": 120, "currency": "CHF" },
+      "2027-02-06": { "amount": 120, "currency": "CHF" },
+      "2027-02-07": { "amount": 80, "currency": "EUR" },
+      "2027-02-08": { "amount": 80, "currency": "EUR", "note": "Disneyland: park food is pricey, so eat a big breakfast" },
+      "2027-02-09": { "amount": 80, "currency": "EUR" },
+      "2027-02-10": { "amount": 80, "currency": "EUR" },
+      "2027-02-11": { "amount": 80, "currency": "EUR" },
+      "2027-02-12": { "amount": 25, "currency": "EUR", "note": "Breakfast and the airport only" }
+    }
+  },
+
+  "bookings": [
+    { "date": "2027-01-27", "what": "Flight to Rome", "detail": "Lands 15:00", "status": "booked" },
+    { "date": "2027-01-27", "what": "Rome hotel, 3 nights", "status": "booked" },
+    { "date": "2027-01-28", "what": "Colosseum, Forum and Palatine", "detail": "Timed entry", "status": "to_book", "book_on": "coopculture.it" },
+    { "date": "2027-01-28", "what": "Pasta class in Trastevere", "detail": "Evening", "status": "to_book" },
+    { "date": "2027-01-29", "what": "Vatican Museums", "detail": "First entry", "status": "to_book", "book_on": "museivaticani.va" },
+    { "date": "2027-01-29", "what": "TramJazz dinner", "detail": "Evening", "status": "to_book", "book_on": "tramjazz.com" },
+    { "date": "2027-01-30", "what": "Train Rome → Florence", "detail": "Frecciarossa 9406, 07:35", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
+    { "date": "2027-01-30", "what": "Train Florence → Venice", "detail": "Frecciarossa 9428, 18:20", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
+    { "date": "2027-01-30", "what": "Venice hotel, 2 nights", "status": "booked" },
+    { "date": "2027-01-31", "what": "Mask-painting workshop", "detail": "Morning", "status": "to_book" },
+    { "date": "2027-01-31", "what": "Private gondola", "detail": "Dusk", "status": "on_the_day" },
+    { "date": "2027-02-01", "what": "Train Venice → Milan", "detail": "Frecciarossa 9724, 10:48", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
+    { "date": "2027-02-01", "what": "Milan hotel, 1 night", "status": "booked" },
+    { "date": "2027-02-01", "what": "Swiss Half Fare Card × 2", "detail": "Valid 1–28 Feb. Show it with your passport", "status": "booked" },
+    { "date": "2027-02-02", "what": "Train Milan → Grindelwald", "detail": "EC 40, 08:09", "status": "booked" },
+    { "date": "2027-02-02", "what": "Grindelwald hotel, 3 nights", "status": "booked" },
+    { "date": "2027-02-03", "what": "Jungfraujoch seats", "detail": "Move to the clearest day", "status": "to_book", "book_on": "jungfrau.ch" },
+    { "date": "2027-02-04", "what": "Grindelwald First", "detail": "Cliff Walk, First Flyer", "status": "no_booking" },
+    { "date": "2027-02-05", "what": "Tandem paragliding", "detail": "Pickup 10:15–10:30. Book with free date change", "status": "to_book", "book_on": "paragliding-interlaken.ch" },
+    { "date": "2027-02-05", "what": "Trains to Interlaken and Zurich", "detail": "SBB app on the day, with Half Fare", "status": "on_the_day" },
+    { "date": "2027-02-05", "what": "Zurich hotel, 2 nights", "status": "booked" },
+    { "date": "2027-02-06", "what": "Hürlimannbad thermal baths", "status": "to_book" },
+    { "date": "2027-02-07", "what": "Train Zurich → Paris via Geneva", "detail": "08:32 → 15:42", "status": "to_book", "book_on": "sbb.ch or tgv-lyria.com" },
+    { "date": "2027-02-07", "what": "Seine cruise", "detail": "Evening", "status": "to_book" },
+    { "date": "2027-02-07", "what": "Paris hotel, 5 nights", "status": "booked" },
+    { "date": "2027-02-08", "what": "Disneyland Paris, 2 parks", "detail": "Dated ticket, cheaper online", "status": "to_book", "book_on": "disneylandparis.com" },
+    { "date": "2027-02-10", "what": "Louvre", "detail": "Timed entry 09:00, non-refundable", "status": "to_book", "book_on": "ticket.louvre.fr" },
+    { "date": "2027-02-10", "what": "2CV tour", "detail": "Around 15:00", "status": "to_book" },
+    { "date": "2027-02-11", "what": "Versailles Passport", "detail": "Palace 09:00, Trianon from 12:00, non-refundable", "status": "to_book", "book_on": "chateauversailles.fr" },
+    { "date": "2027-02-11", "what": "Eiffel Tower summit", "detail": "18:30. E-tickets are in Nauman's email", "status": "paid" },
+    { "date": "2027-02-12", "what": "Flight home", "detail": "11:00", "status": "booked" }
+  ],
+
+  "todo": [
+    { "due": "2027-01-01", "what": "Shorten the Grindelwald hotel to 3 nights (2–5 Feb)", "note": "Free cancellation until 3 Jan." },
+    { "due": "2027-01-21", "what": "Pay the Venice hotel", "note": "Free cancellation until 23 Jan." },
+    { "what": "Shorten the Rome hotel to 3 nights (27–30 Jan)", "note": "It was first booked for 26–30 Jan." },
+    { "what": "Travel insurance, 27 Jan – 13 Feb", "note": "Must cover Switzerland and paragliding." },
+    { "what": "Confirm the Paris departure airport, Orly or CDG" }
+  ]
+}

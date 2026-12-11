@@ -1,0 +1,159 @@
+{
+  "updated": "2026-12-08",
+  "about": "Emergency numbers, Pakistan embassies and phrases to show people. Every number is copied from the official page in its 'source', checked on the date given. Phrases: 'it' for Italy, 'de' for Switzerland (German-speaking part), 'fr' for France; a phrase without a language is skipped there.",
+
+  "languages": {
+    "IT": { "code": "it", "name": "Italian" },
+    "CH": { "code": "de", "name": "German" },
+    "FR": { "code": "fr", "name": "French" }
+  },
+
+  "emergency": {
+    "all": {
+      "number": "112",
+      "note": "112 is free and works across the EU and in Switzerland, from mobiles and landlines.",
+      "source": "https://digital-strategy.ec.europa.eu/en/policies/112",
+      "checked": "2026-12-08"
+    },
+    "countries": {
+      "IT": {
+        "name": "Italy",
+        "numbers": [
+          { "number": "112", "what": "Police, ambulance, fire" }
+        ],
+        "notes": [],
+        "source": "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "checked": "2026-12-08"
+      },
+      "CH": {
+        "name": "Switzerland",
+        "numbers": [
+          { "number": "112", "what": "Emergency: goes to the police control centre" },
+          { "number": "117", "what": "Police" },
+          { "number": "118", "what": "Fire" },
+          { "number": "144", "what": "Ambulance" },
+          { "number": "145", "what": "Poisoning" },
+          { "number": "1414", "what": "Rega, Swiss air rescue", "source": "https://www.rega.ch/en/" },
+          { "number": "0800 117 117", "what": "Transport police on SBB trains and stations" }
+        ],
+        "notes": [
+          "112 also works with a foreign SIM card, or a prepaid card with no credit.",
+          "Switzerland tests its sirens every year on the first Wednesday in February. That's Wed 3 Feb, while you're in Grindelwald: it's a test, not an alarm."
+        ],
+        "source": "https://www.ch.ch/en/safety-and-justice/emergencies-and-danger/",
+        "checked": "2026-12-08"
+      },
+      "FR": {
+        "name": "France",
+        "numbers": [
+          { "number": "112", "what": "Medical emergency, crime or danger" },
+          { "number": "15", "what": "Medical emergency (SAMU)" },
+          { "number": "17", "what": "Police" },
+          { "number": "18", "what": "Fire brigade: danger or accident" }
+        ],
+        "notes": [],
+        "source": "https://www.service-public.gouv.fr/particuliers/vosdroits/F33954",
+        "checked": "2026-12-08"
+      }
+    },
+    "embassies": {
+      "IT": {
+        "name": "Embassy of Pakistan, Rome",
+        "address": "Via Riccardo Zandonai 84/B, Rome",
+        "address_note": "The consular section's entrance, as given on the embassy's page.",
+        "phones": [
+          { "number": "+39 06 3630 1775", "what": "Main line. Consular calls Mon–Thu 14:30–16:30, Fri 15:00–16:30" }
+        ],
+        "source": "https://mofa.gov.pk/rome-contact-us",
+        "checked": "2026-12-08"
+      },
+      "CH": {
+        "name": "Embassy of Pakistan, Bern",
+        "address": "Bernastrasse 47, 3005 Bern",
+        "phones": [
+          { "number": "+41 31 350 17 90", "what": "Main line" },
+          { "number": "+41 76 418 75 92", "what": "Emergency contact" }
+        ],
+        "source": "https://mofa.gov.pk/bern-contact-us",
+        "checked": "2026-12-08"
+      },
+      "FR": {
+        "name": "Embassy of Pakistan, Paris",
+        "address": "",
+        "address_note": "The embassy's official pages we checked don't give the street address, so call or check the link before you go.",
+        "phones": [
+          { "number": "+33 1 45 62 23 32", "what": "Consular section, the contact for Pakistanis in France" },
+          { "number": "+33 6 50 25 27 07", "what": "Consular emergencies at weekends" }
+        ],
+        "source": "https://mofa.gov.pk/paris-contact-us",
+        "source_2": "https://mofa.gov.pk/paris-emergency-services",
+        "checked": "2026-12-08"
+      }
+    }
+  },
+
+  "phrases": {
+    "food": [
+      {
+        "en": "We only eat halal meat. Is the meat here halal?",
+        "it": "Mangiamo solo carne halal. La carne qui è halal?",
+        "de": "Wir essen nur Halal-Fleisch. Ist das Fleisch hier halal?",
+        "fr": "Nous ne mangeons que de la viande halal. La viande ici est-elle halal ?"
+      },
+      {
+        "en": "No pork at all, please: no ham, bacon, salami or lard.",
+        "it": "Niente maiale, per favore: niente prosciutto, pancetta, guanciale, salame o strutto.",
+        "de": "Bitte nichts vom Schwein: kein Schinken, kein Speck, keine Salami, kein Schmalz.",
+        "fr": "Pas de porc, s'il vous plaît : ni jambon, ni lardons, ni saucisson, ni saindoux."
+      },
+      {
+        "en": "No alcohol, please, not even in the sauce or the dessert.",
+        "it": "Niente alcol, per favore, nemmeno nella salsa o nel dolce.",
+        "de": "Bitte keinen Alkohol, auch nicht in der Sauce oder im Dessert.",
+        "fr": "Pas d'alcool, s'il vous plaît, même pas dans la sauce ou le dessert."
+      },
+      {
+        "en": "Is there any pork or alcohol in this dish?",
+        "it": "In questo piatto c'è maiale o alcol?",
+        "de": "Ist in diesem Gericht Schweinefleisch oder Alkohol?",
+        "fr": "Est-ce qu'il y a du porc ou de l'alcool dans ce plat ?"
+      },
+      {
+        "en": "Vegetarian or fish is fine for us.",
+        "it": "Per noi va bene vegetariano o pesce.",
+        "de": "Vegetarisch oder Fisch ist für uns in Ordnung.",
+        "fr": "Végétarien ou poisson, c'est très bien pour nous."
+      },
+      {
+        "en": "Can you make the fondue without wine or kirsch?",
+        "de": "Können Sie das Fondue ohne Wein und ohne Kirsch machen?"
+      },
+      {
+        "en": "Is there a halal restaurant near here?",
+        "it": "C'è un ristorante halal qui vicino?",
+        "de": "Gibt es hier in der Nähe ein Halal-Restaurant?",
+        "fr": "Y a-t-il un restaurant halal près d'ici ?"
+      }
+    ],
+    "prayer": [
+      {
+        "en": "Where is the mosque?",
+        "it": "Dov'è la moschea?",
+        "de": "Wo ist die Moschee?",
+        "fr": "Où est la mosquée ?"
+      },
+      {
+        "en": "Is there a quiet place where we can pray for five minutes?",
+        "it": "C'è un posto tranquillo dove possiamo pregare per cinque minuti?",
+        "de": "Gibt es einen ruhigen Ort, wo wir fünf Minuten beten können?",
+        "fr": "Y a-t-il un endroit calme où nous pouvons prier cinq minutes ?"
+      },
+      {
+        "en": "What time is the Friday prayer?",
+        "it": "A che ora è la preghiera del venerdì?",
+        "de": "Wann ist das Freitagsgebet?",
+        "fr": "À quelle heure est la prière du vendredi ?"
+      }
+    ]
+  }
+}
