@@ -1,0 +1,55 @@
+{
+  "city": "grindelwald",
+  "updated": "2026-12-03",
+  "places": [
+    {
+      "id": "grw-jungfraujoch", "name": "Jungfraujoch: Top of Europe", "category": "sight", "cant_miss": true, "pick": true,
+      "reason": "Europe's highest railway station (3,454 m): the Aletsch glacier, the Ice Palace and the Sphinx terrace. A once-in-a-lifetime day.",
+      "price": "€€€€", "cost": "Expensive: the shop lists Jungfraujoch tickets 'from CHF 129.60'. Check jungfrau.ch for the 2026/27 return fare and any pass deals.",
+      "best_time": "The clearest day of our three: check the webcams on jungfrau.ch that morning. Go early.",
+      "opening": "Grindelwald Terminal → Eiger Express gondola → Jungfrau railway. Weather decides everything. Take warm layers and sunglasses.",
+      "address": "Jungfraujoch, 3801 Fieschertal", "lat": 46.547579, "lng": 7.978974,
+      "source": "https://www.jungfrau.ch/shop/en/tickets", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "grw-terminal", "name": "Grindelwald Terminal (Eiger Express)", "category": "sight", "cant_miss": false,
+      "reason": "The start point for Jungfraujoch and the Eiger Express gondola. Its station is on the Grindelwald train line.",
+      "price": "€€", "cost": "Included in Jungfraujoch tickets", "best_time": "Early morning",
+      "address": "Grundstrasse, 3818 Grindelwald", "lat": 46.624557, "lng": 8.019297,
+      "source": "https://www.jungfrau.ch/en-gb/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "grw-first-cliff", "name": "First Cliff Walk", "category": "photo", "cant_miss": true,
+      "reason": "A metal walkway bolted to the cliff, with the Eiger and Schreckhorn in front of you. Takes about 15 minutes, and walking it is free.",
+      "price": "€€€", "cost": "Walkway free; the First gondola is the main cost (check jungfrau.ch)", "best_time": "Morning on a clear day",
+      "opening": "The gondola can stop in high wind. Check the Jungfrau app or jungfrau.ch before going up.",
+      "address": "First, 3818 Grindelwald", "lat": 46.657433, "lng": 8.05518,
+      "source": "https://www.jungfrau.ch/en-gb/grindelwaldfirst", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "grw-bachalpsee", "name": "Winter walk towards Bachalpsee", "category": "romantic", "cant_miss": true,
+      "reason": "A prepared winter trail from First towards the frozen Bachalpsee lake. Walk as far as you like, then turn back. Snowy silence for two.",
+      "price": "Free", "cost": "Free (with First gondola)", "best_time": "Late morning",
+      "opening": "Usually open mid-December to early April, depending on snow. About 1 hour each way to the lake. Wear proper boots.",
+      "address": "Bachalpsee, 3818 Grindelwald", "lat": 46.669581, "lng": 8.020953,
+      "source": "https://www.interlaken.swiss/en/experiences/tour/first-bachalpsee-no-50", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "grw-pintenfritz", "name": "Sledging: Big Pintenfritz", "category": "romantic", "cant_miss": true,
+      "reason": "One of the longest sledge runs in the world, from Faulhorn back down to Grindelwald. Pure fun together.",
+      "price": "€€", "cost": "Ticket from about CHF 28, plus sledge hire", "best_time": "Morning, when the snow is best",
+      "opening": "Requires a ~2.5 h winter hike up from First to Faulhorn first. It's a full day. Check the run is open (snow-dependent).",
+      "address": "Faulhorn, 3818 Grindelwald", "lat": 46.674933, "lng": 7.999324,
+      "source": "https://www.jungfrau.ch/en-gb/sledging/big-pintenfritz/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "grw-fondue", "name": "Fondue night (ask for no wine)", "maps_query": "Fondue Stübli Schweizerhof Grindelwald", "category": "food", "cant_miss": true,
+      "reason": "Swiss cheese fondue in a cosy wooden stübli while the snow falls. Travellers on Swiss forums recommend the Fondue-Stübli at Hotel Schweizerhof.",
+      "price": "€€€", "cost": "~CHF 35-45 pp", "best_time": "Evening; book a day ahead",
+      "opening": "Ask when booking if they can make it 'ohne Wein und ohne Kirsch' (no wine or kirsch) with apple juice, cider or bouillon. Many kitchens can if you ask ahead.",
+      "halal": { "status": "safe_backup", "note": "Cheese and bread are fine. The problem is the wine/kirsch in the pot, so ask for an alcohol-free version. Skip 'Fondue Chinoise' (mixed meats)." },
+      "address": "Dorfstrasse, 3818 Grindelwald", "lat": 46.625552, "lng": 8.031845,
+      "source": "https://www.myswissalps.com/community/thread/fondue-recommendations-please/", "last_verified": "2026-12-03"
+    }
+  ]
+}

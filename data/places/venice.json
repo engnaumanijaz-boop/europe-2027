@@ -1,0 +1,108 @@
+{
+  "city": "venice",
+  "updated": "2026-12-08",
+  "places": [
+    {
+      "id": "ven-gondola", "name": "Gondola ride", "maps_query": "Bacino Orseolo, Venezia", "category": "romantic", "cant_miss": true, "pick": true,
+      "reason": "The honeymoon classic. Bacino Orseolo, behind St Mark's, is a gondola 'parking' basin with many boats. Ask the gondolier for the quiet back canals.",
+      "price": "€€€", "cost": "~€90 for 30 min by day; ~€110 after 19:00 (per boat, not per person)", "best_time": "Just before sunset",
+      "opening": "Fares are set by the city. Agree on the price and duration before you step in.",
+      "address": "Bacino Orseolo, San Marco, 30124 Venezia", "lat": 45.434265, "lng": 12.336942,
+      "source": "https://thebettervacation.com/venice/venice-gondola-ride/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-sanmarco", "name": "St Mark's Square at night", "maps_query": "Piazza San Marco, Venezia", "category": "romantic", "cant_miss": true,
+      "reason": "When the day-trippers leave, the basilica glows and the café orchestras play. During Carnevale (23 Jan - 9 Feb 2027) it's full of masks and costumes.",
+      "price": "Free", "cost": "Free (a café table with the orchestra costs a lot extra)", "best_time": "After 21:00",
+      "opening": "Carnevale events are centred here and may be ticketed or crowded. Check carnevale.venezia.it for the 30-31 Jan programme.",
+      "address": "Piazza San Marco, 30124 Venezia", "lat": 45.434257, "lng": 12.338672,
+      "source": "https://www.carnevale.venezia.it/en/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-rialto", "name": "Rialto Bridge", "category": "photo", "cant_miss": true,
+      "reason": "The Grand Canal's most famous bridge. Come early for the photo. The fish market beside it is closed on Sundays and Mondays, so you'll miss it this trip.",
+      "price": "Free", "cost": "Free", "best_time": "Before 8:30 for an empty bridge",
+      "address": "Ponte di Rialto, 30125 Venezia", "lat": 45.438041, "lng": 12.336154,
+      "source": "https://www.openstreetmap.org/search?query=Ponte%20di%20Rialto", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-burano", "name": "Burano: the colourful island", "maps_query": "Burano, Venezia", "category": "photo", "cant_miss": true,
+      "reason": "Rainbow-painted fishermen's houses and lace shops. A half day, and pure photo heaven.",
+      "price": "€", "cost": "Vaporetto ticket (a day pass is better value)", "best_time": "Morning light; go via line 12 from Fondamente Nove (~45 min)",
+      "address": "Burano, 30142 Venezia", "lat": 45.485356, "lng": 12.417538,
+      "source": "https://actv.avmspa.it/en", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-gattonero", "name": "Trattoria al Gatto Nero (Burano)", "category": "food", "cant_miss": true,
+      "reason": "Burano's famous family-run seafood trattoria, known for risotto di go (goby fish risotto). A perfect long lunch on the island.",
+      "price": "€€€", "cost": "~€50-70 pp", "best_time": "Lunch on the Burano day: book ahead",
+      "opening": "Check its closing day before you go.",
+      "halal": { "status": "safe_backup", "note": "Seafood-focused. Ask for dishes cooked without wine (senza vino) where you can." },
+      "address": "Fondamenta della Giudecca 88, 30142 Burano", "lat": 45.484754, "lng": 12.41636,
+      "source": "https://www.openstreetmap.org/search?query=Trattoria%20al%20Gatto%20Nero%20Burano", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-carampane", "name": "Trattoria Antiche Carampane", "category": "food", "cant_miss": false,
+      "reason": "The seafood trattoria most often recommended for 'real Venetian food', hidden in the San Polo lanes. Pricey, but worth it for a special dinner.",
+      "price": "€€€€", "cost": "~€60-80 pp", "best_time": "Dinner; book ahead",
+      "halal": { "status": "safe_backup", "note": "Mostly fish. Ask 'senza vino' for sauces." },
+      "address": "Rio Terà de le Carampane 1911, San Polo, 30125 Venezia", "lat": 45.438671, "lng": 12.331115,
+      "source": "https://wanderlog.com/list/geoCategory/81370", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-remigio", "name": "Trattoria da Remigio", "category": "food", "cant_miss": false,
+      "reason": "A locals' favourite in Castello for well-cooked fresh fish at fair prices.",
+      "price": "€€€", "cost": "~€40-55 pp", "best_time": "Dinner; book ahead",
+      "halal": { "status": "safe_backup", "note": "Fish and seafood. Avoid dishes with pancetta or wine sauces." },
+      "address": "Salizada dei Greci 3416, Castello, 30122 Venezia", "lat": 45.435703, "lng": 12.34507,
+      "source": "https://www.airbnb.com/things-to-do/places/198172", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-acquaalta", "name": "Libreria Acqua Alta", "category": "photo", "cant_miss": true,
+      "reason": "A bookshop where books sit in bathtubs and gondolas to survive the floods, with a staircase made of books. Quirky and romantic.",
+      "price": "Free", "cost": "Free", "best_time": "First thing in the morning, before the queues",
+      "opening": "Roughly 9:00-19:00/20:00 daily, but hours vary by source.",
+      "address": "Calle Longa Santa Maria Formosa 5176b, Castello, 30122 Venezia", "lat": 45.438056, "lng": 12.342269,
+      "source": "https://timeout.com/venice/shopping/libreria-acqua-alta", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-accademia", "name": "Accademia Bridge view", "maps_query": "Ponte dell'Accademia, Venezia", "category": "photo", "cant_miss": true,
+      "reason": "The classic Grand Canal view towards the domes of the Salute. Many say it's the best view in Venice.",
+      "price": "Free", "cost": "Free", "best_time": "Golden hour or blue hour",
+      "address": "Ponte dell'Accademia, 30123 Venezia", "lat": 45.431442, "lng": 12.328639,
+      "source": "https://www.openstreetmap.org/search?query=Ponte%20dell%27Accademia", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-lost", "name": "Get lost in Cannaregio", "maps_query": "Fondamenta della Misericordia, Venezia", "category": "romantic", "cant_miss": true,
+      "reason": "Away from the crowds: quiet canals, washing lines and local bacari (wine bars with cicchetti snacks). Put the map away and wander.",
+      "price": "Free", "cost": "Free", "best_time": "Late afternoon into evening",
+      "halal": { "status": "safe_backup", "note": "Cicchetti such as baccalà mantecato, sarde in saor and veg crostini are fine. Many others have salumi on them, so ask." },
+      "address": "Fondamenta della Misericordia, Cannaregio, 30121 Venezia", "lat": 45.4446, "lng": 12.3323,
+      "source": "https://www.openstreetmap.org/search?query=Fondamenta%20della%20Misericordia", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-italindia", "name": "Ital India (Cannaregio)", "category": "food", "cant_miss": false,
+      "reason": "The Indian restaurant halal guides point to in Venice: tandoori and curries if you're craving spice.",
+      "price": "€€", "cost": "~€15-25 pp", "best_time": "Dinner near the station",
+      "halal": { "status": "halal_options", "note": "Described as halal by halal guides, with informal (not audited) certification. Confirm with staff." },
+      "address": "Cannaregio 3102, 30121 Venezia", "lat": 45.446145, "lng": 12.326118,
+      "source": "https://halalspy.com/halal-food-guide/europe/venice/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-orient", "name": "Orient Experience", "category": "food", "cant_miss": false,
+      "reason": "Cheap, friendly Middle-Eastern/Afghan plates near the Ghetto.",
+      "price": "€", "cost": "~€10-15", "best_time": "Casual lunch",
+      "halal": { "status": "halal_options", "note": "Zabihah says only the beef dishes are halal (per staff). Or choose veg." },
+      "address": "Rio Terà Farsetti 1847b, Cannaregio, 30121 Venezia", "lat": 45.444819, "lng": 12.328978,
+      "source": "https://www.zabihah.com/restaurants/cad2ccdd-7767-11ef-95ae-6045bdeb9f57/orient-experience-venezia-veneto", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "ven-doge", "name": "Doge's Palace", "maps_query": "Palazzo Ducale, Venezia", "category": "sight", "cant_miss": true,
+      "reason": "The Doges' gilded council halls, then across the Bridge of Sighs into the old prisons. Right next to St Mark's.",
+      "price": "€€", "cost": "€30 pp online if you buy at least 30 days ahead", "best_time": "Sun 31 Jan, after the mask workshop",
+      "opening": "Winter hours 09:00-18:00, last entry 17:00. Carnevale weekends are busy, so buy online.",
+      "address": "Piazza San Marco 1, 30124 Venezia", "lat": 45.434211, "lng": 12.340592,
+      "source": "https://palazzoducale.visitmuve.it/en/visitor-information/", "last_verified": "2026-12-08"
+    }
+  ]
+}

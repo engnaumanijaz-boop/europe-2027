@@ -1,0 +1,92 @@
+{
+  "city": "milan",
+  "updated": "2026-12-08",
+  "places": [
+    {
+      "id": "mil-duomo", "name": "Duomo rooftop terraces", "maps_query": "Duomo di Milano terrazze", "category": "romantic", "cant_miss": true, "pick": true,
+      "reason": "Walk among the Gothic spires on the cathedral roof, with the Alps on a clear day. Unforgettable.",
+      "price": "€€", "cost": "~€15-25 (stairs are cheaper than the lift)", "best_time": "Your plan: Mon 1 Feb at 14:30",
+      "opening": "Book a timed slot on duomomilano.it. The roof can close in bad weather or ice.",
+      "address": "Piazza del Duomo, 20122 Milano", "lat": 45.464167, "lng": 9.191612,
+      "source": "https://www.duomomilano.it/en/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "mil-galleria", "name": "Galleria Vittorio Emanuele II", "category": "photo", "cant_miss": true,
+      "reason": "A glass-domed 19th-century arcade. Spin your heel on the bull mosaic for luck, a Milanese tradition.",
+      "price": "Free", "cost": "Free", "best_time": "Evening, when it's lit up",
+      "address": "Piazza del Duomo, 20121 Milano", "lat": 45.465611, "lng": 9.190006,
+      "source": "https://www.openstreetmap.org/search?query=Galleria%20Vittorio%20Emanuele%20II", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "mil-luini", "name": "Luini panzerotti", "category": "food", "cant_miss": true, "pick": true,
+      "reason": "A legendary fried panzerotto (a mini calzone) a few steps from the Duomo. Cheap and iconic.",
+      "price": "€", "cost": "~€3-5 each", "best_time": "Lunch on Mon 1 Feb, before the 14:30 rooftop. It's two minutes from the Duomo",
+      "opening": "Mon 10:00-15:00, Tue-Sat 10:00-20:00, closed Sundays. You're here on a Monday, so don't leave it late.",
+      "halal": { "status": "safe_backup", "note": "Choose mozzarella & tomato, spinach & ricotta, or other veg fillings. Skip anything with prosciutto or salame." },
+      "address": "Via Santa Radegonda 16, 20121 Milano", "lat": 45.465785, "lng": 9.191548,
+      "source": "https://fromplacetoplace.travel/italy/milan/panzerotti/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "mil-spontini", "name": "Spontini", "category": "food", "cant_miss": false,
+      "reason": "Milan's famous thick, soft pizza by the slice since 1953, next door to Luini.",
+      "price": "€", "cost": "~€5-8", "best_time": "Quick lunch",
+      "halal": { "status": "safe_backup", "note": "Order the classic margherita slice." },
+      "address": "Via Santa Radegonda 11, 20121 Milano", "lat": 45.465694, "lng": 9.191145,
+      "source": "https://www.openstreetmap.org/search?query=Spontini%20Via%20Santa%20Radegonda", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "mil-navigli", "name": "Navigli canals in the evening", "maps_query": "Naviglio Grande, Milano", "category": "romantic", "cant_miss": true,
+      "reason": "Canal-side lanes with lights reflecting in the water: Milan's evening hangout.",
+      "price": "Free", "cost": "Free to stroll", "best_time": "From sunset (aperitivo hour is around 18:00-21:00)",
+      "opening": "Aperitivo bars serve alcohol, but they all have soft drinks and veg nibbles. Walk the Alzaia Naviglio Grande side.",
+      "halal": { "status": "safe_backup", "note": "Pizza and seafood restaurants line the canal. Check the menu for pork." },
+      "address": "Alzaia Naviglio Grande, 20144 Milano", "lat": 45.44486, "lng": 9.141562,
+      "source": "https://www.openstreetmap.org/search?query=Alzaia%20Naviglio%20Grande", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "mil-brera", "name": "Brera district", "maps_query": "Via Brera, Milano", "category": "romantic", "cant_miss": true,
+      "reason": "Cobbled streets, boutiques and candle-lit restaurants. Milan's most romantic neighbourhood for a stroll.",
+      "price": "Free", "cost": "Free", "best_time": "Evening",
+      "address": "Via Brera, 20121 Milano", "lat": 45.472752, "lng": 9.187442,
+      "source": "https://www.openstreetmap.org/search?query=Via%20Brera%20Milano", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "mil-castello", "name": "Castello Sforzesco", "category": "sight", "cant_miss": true,
+      "reason": "A huge brick castle with free courtyards, on the walk from the Duomo to Brera.",
+      "price": "Free", "cost": "Courtyards free; museums ~€5-10", "best_time": "Daytime",
+      "address": "Piazza Castello, 20121 Milano", "lat": 45.470301, "lng": 9.178091,
+      "source": "https://www.milanocastello.it/en", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "mil-gemelli", "name": "Gemelli Pizza & Kebab", "category": "food", "cant_miss": false,
+      "reason": "Halal pizza and kebab about 5 minutes' walk from the Duomo.",
+      "price": "€", "cost": "~€6-12", "best_time": "Lunch or late snack",
+      "halal": { "status": "fully_halal", "note": "Zabihah lists it as certified halal with no alcohol." },
+      "address": "Via Paolo da Cannobio 8, 20122 Milano", "lat": 45.46151, "lng": 9.190358,
+      "source": "https://www.zabihah.com/restaurants/cb9bb85a-7767-11ef-95ae-6045bdeb9f57/gemelli-pizza-kebab-milano-lombardia", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "mil-prince", "name": "Prince Kebab", "category": "food", "cant_miss": false,
+      "reason": "Halal kebab and plates on Via Torino, about 4 minutes from Piazza del Duomo.",
+      "price": "€", "cost": "~€6-12", "best_time": "Any time",
+      "halal": { "status": "fully_halal", "note": "Zabihah: 'All food at this restaurant is certified halal'." },
+      "address": "Via Torino 23, 20123 Milano", "lat": 45.462249, "lng": 9.186584,
+      "source": "https://www.zabihah.com/restaurants/ca43ef55-7767-11ef-95ae-6045bdeb9f57/prince-kebab-milan-lombardy", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "mil-centrale-kebap", "name": "Centrale Turkish Kebap", "category": "food", "cant_miss": false,
+      "reason": "Turkish-owned and halal, right in front of Milano Centrale. Handy when you arrive.",
+      "price": "€", "cost": "~€6-12", "best_time": "A quick lunch when you arrive on Mon 1 Feb",
+      "halal": { "status": "fully_halal", "note": "Zabihah: Turkish Muslim owners, fully halal, no alcohol served." },
+      "address": "Piazza Duca d'Aosta 12, 20124 Milano", "lat": 45.484048, "lng": 9.204803,
+      "source": "https://www.zabihah.com/restaurants/cace9085-7767-11ef-95ae-6045bdeb9f57/centrale-turkish-kebap-milano-lombardia", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "mil-montenapoleone", "name": "Via Montenapoleone", "maps_query": "Via Monte Napoleone, Milano", "category": "sight", "cant_miss": true,
+      "reason": "Milan's grand fashion street in the Quadrilatero della Moda, about ten minutes' walk from the Duomo. Window-shopping past palazzo courtyards.",
+      "price": "Free", "cost": "Free to look", "best_time": "Mon 1 Feb, after the Galleria",
+      "address": "Via Monte Napoleone, 20121 Milano", "lat": 45.468581, "lng": 9.194828,
+      "source": "https://www.openstreetmap.org/search?query=Via%20Monte%20Napoleone%20Milano", "last_verified": "2026-12-08"
+    }
+  ]
+}

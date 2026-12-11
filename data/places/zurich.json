@@ -1,0 +1,85 @@
+{
+  "city": "zurich",
+  "updated": "2026-12-08",
+  "places": [
+    {
+      "id": "zrh-lindt", "name": "Lindt Home of Chocolate", "category": "sight", "cant_miss": true, "pick": true,
+      "reason": "The chocolate museum with a 9-metre chocolate fountain, tastings and the biggest Lindt shop in the world.",
+      "price": "€€", "cost": "~CHF 17 pp (book a time slot online)", "best_time": "Weekday morning",
+      "opening": "Roughly 10:00-18:00 in winter. Book on lindt-home-of-chocolate.com. Take the S8/S24 to Kilchberg, then walk 10 minutes, or bus 165 from Bürkliplatz.",
+      "halal": { "status": "safe_backup", "note": "Most plain chocolate is fine. Skip liqueur-filled pralines and anything marked 'Kirsch' or 'Rum'." },
+      "address": "Schokoladenplatz 1, 8802 Kilchberg", "lat": 47.318466, "lng": 8.5509,
+      "source": "https://www.zuerich.com/en/visit/culture/lindt-home-of-chocolate", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "zrh-spruengli", "name": "Sprüngli Luxemburgerli (Paradeplatz)", "maps_query": "Confiserie Sprüngli Paradeplatz Zürich", "category": "food", "cant_miss": true,
+      "reason": "Zurich's famous tiny macarons, light as air, from the historic café on Paradeplatz.",
+      "price": "€€", "cost": "Sold by weight, about CHF 10-15 for a small box", "best_time": "Afternoon, then eat them by the lake",
+      "opening": "Ask which flavours contain alcohol (e.g. champagne). Classic flavours are usually fine.",
+      "halal": { "status": "unverified", "note": "Gelatin/alcohol content isn't published, so ask in the shop which flavours are free of both." },
+      "address": "Bahnhofstrasse 21, 8001 Zürich", "lat": 47.369656, "lng": 8.538831,
+      "source": "https://www.spruengli.ch", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "zrh-lindenhof", "name": "Lindenhof viewpoint", "category": "romantic", "cant_miss": true,
+      "reason": "A quiet tree-lined hilltop over the Old Town and the Limmat river. The best free view in Zurich.",
+      "price": "Free", "cost": "Free", "best_time": "Sunset",
+      "address": "Lindenhof, 8001 Zürich", "lat": 47.372916, "lng": 8.540176,
+      "source": "https://www.openstreetmap.org/search?query=Lindenhof%20Z%C3%BCrich", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "zrh-oldtown", "name": "Old Town & Grossmünster", "maps_query": "Grossmünster, Zürich", "category": "sight", "cant_miss": true,
+      "reason": "Cobbled Niederdorf lanes and the twin towers of the Grossmünster. Climb the Karl tower for the view.",
+      "price": "€", "cost": "Church free; tower ~CHF 5", "best_time": "Evening, when the lanes are lit",
+      "address": "Grossmünsterplatz, 8001 Zürich", "lat": 47.370121, "lng": 8.543912,
+      "source": "https://www.grossmuenster.ch", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "zrh-fraumuenster", "name": "Fraumünster: Chagall windows", "category": "sight", "cant_miss": false,
+      "reason": "Five glowing stained-glass windows by Marc Chagall. Beautiful on a sunny afternoon.",
+      "price": "€", "cost": "~CHF 5", "best_time": "Sunny afternoon",
+      "address": "Münsterhof 2, 8001 Zürich", "lat": 47.369715, "lng": 8.5412,
+      "source": "https://www.fraumuenster.ch", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "zrh-lake", "name": "Lake Zurich promenade", "maps_query": "Bürkliplatz, Zürich", "category": "romantic", "cant_miss": true,
+      "reason": "Walk from Bürkliplatz along the lake with swans, boats and, on clear days, the Alps on the horizon.",
+      "price": "Free", "cost": "Free", "best_time": "Sunset",
+      "address": "Bürkliplatz, 8001 Zürich", "lat": 47.366473, "lng": 8.541354,
+      "source": "https://www.openstreetmap.org/search?query=B%C3%BCrkliplatz", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "zrh-hiltl", "name": "Haus Hiltl", "category": "food", "cant_miss": true,
+      "reason": "The world's oldest vegetarian restaurant (since 1898), with a huge buffet paid by weight. Everything on it is OK for us.",
+      "price": "€€", "cost": "~CHF 25-40 pp", "best_time": "Lunch or dinner",
+      "opening": "Open daily until about 22:00-23:00. Hours vary by area, so check hiltl.ch.",
+      "halal": { "status": "safe_backup", "note": "100% vegetarian. Desserts may contain alcohol, so ask." },
+      "address": "Sihlstrasse 28, 8001 Zürich", "lat": 47.373304, "lng": 8.53675,
+      "source": "https://hiltl.ch/en/locations/overview/haus-hiltl/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "zrh-zaid-mosque", "name": "Stiftung Islamische Gemeinschaft Zürich (Zaid Islamic Centre)", "category": "mosque", "cant_miss": true,
+      "reason": "A Sunni mosque in Unterstrass, about 15 minutes by tram from the main station.",
+      "price": "Free", "cost": "Free", "best_time": "Any prayer. Jummah on Fri 5 Feb only works if you reach Zurich early (see Today)",
+      "opening": "Confirm the khutbah time on its Mawaqit page (mawaqit.net) or by phone the day before.",
+      "halal": { "status": "not_applicable" },
+      "address": "Rötelstrasse 86, 8057 Zürich", "lat": 47.394863, "lng": 8.533134,
+      "source": "https://mawaqit.net/ml/m/stiftung-islamische-gemeinschaft-zurich-zurich-8057-switzerland", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "zrh-huerlimann", "name": "Hürlimannbad & Spa", "maps_query": "Hürlimannbad & Spa Zürich", "category": "romantic", "cant_miss": true,
+      "reason": "Thermal baths in the stone vaults of the old Hürlimann brewery, with a rooftop pool looking out over the city.",
+      "price": "€€", "cost": "Thermal bath with rooftop pool ~CHF 42 pp; the Roman-Irish ritual ~CHF 68 pp", "best_time": "Sat 6 Feb, after Lindt",
+      "opening": "Daily 09:00-22:00. The baths are mixed: check the house rules on swimwear before you book, especially for the Roman-Irish ritual.",
+      "address": "Brandschenkestrasse 150, 8002 Zürich", "lat": 47.36476, "lng": 8.525054,
+      "source": "https://www.zuerich.com/en/visit/wellness/hurlimannbad-spa-zurich", "last_verified": "2026-12-08"
+    },
+    {
+      "id": "zrh-bahnhofstrasse", "name": "Bahnhofstrasse", "category": "sight", "cant_miss": true,
+      "reason": "Zurich's grand shopping street, about 1.4 km from the main station down to the lake, past Paradeplatz and the Sprüngli café.",
+      "price": "Free", "cost": "Free to stroll", "best_time": "Sat 6 Feb, late afternoon on the way to the lake",
+      "address": "Bahnhofstrasse, 8001 Zürich", "lat": 47.370531, "lng": 8.538988,
+      "source": "https://www.openstreetmap.org/search?query=Bahnhofstrasse%20Z%C3%BCrich", "last_verified": "2026-12-08"
+    }
+  ]
+}

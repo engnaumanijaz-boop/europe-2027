@@ -1,0 +1,14 @@
+{
+  "city": "interlaken",
+  "updated": "2026-12-08",
+  "places": [
+    {
+      "id": "int-hoehematte", "name": "Höhematte meadow", "maps_query": "Höhematte, Interlaken", "category": "photo", "cant_miss": true,
+      "reason": "The big open meadow in the middle of Interlaken where most tandem paragliders land, with the Jungfrau straight ahead.",
+      "price": "Free", "cost": "Free", "best_time": "Late morning on Fri 5 Feb, as you land",
+      "opening": "From here it's about 15-20 minutes on foot along Höheweg to Interlaken Ost for the 13:59 train.",
+      "address": "Höheweg, 3800 Interlaken", "lat": 46.686015, "lng": 7.857335,
+      "source": "https://www.openstreetmap.org/search?query=H%C3%B6hematte%20Interlaken", "last_verified": "2026-12-08"
+    }
+  ]
+}

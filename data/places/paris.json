@@ -1,0 +1,174 @@
+{
+  "city": "paris",
+  "updated": "2026-12-08",
+  "places": [
+    {
+      "id": "par-sparkle", "name": "Eiffel Tower sparkle from Trocadéro", "maps_query": "Place du Trocadéro, Paris", "category": "romantic", "cant_miss": true, "pick": true,
+      "reason": "For 5 minutes on the hour, every hour after dark, the whole tower glitters. Watch from Trocadéro for the full view.",
+      "price": "Free", "cost": "Free", "best_time": "On the hour after dark; the last sparkle is around 23:00-00:00. Your 2CV tour also stops here on Wed 10 Feb",
+      "opening": "Watch your phone and bag at Trocadéro: pickpockets and 'petition' groups work the crowd. Just say no and walk on.",
+      "address": "Place du Trocadéro et du 11 Novembre, 75016 Paris", "lat": 48.86284, "lng": 2.287142,
+      "source": "https://www.toureiffel.paris/en/news/visit/what-time-does-eiffel-tower-light-and-sparkle", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-eiffel", "name": "Eiffel Tower summit", "category": "sight", "cant_miss": true,
+      "reason": "Booked and paid: the summit at 18:30 on Thu 11 Feb, just after sunset, with Paris lighting up below.",
+      "price": "€€", "cost": "Paid. The e-tickets are in your email", "best_time": "Thu 11 Feb: at security by 18:15 for the 18:30 slot",
+      "opening": "Arrive 15 minutes early for the security check. Coming back from Versailles, take the RER C to Champ de Mars–Tour Eiffel.",
+      "address": "Champ de Mars, 5 Avenue Anatole France, 75007 Paris", "lat": 48.85826, "lng": 2.294501,
+      "source": "https://www.toureiffel.paris/en", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-cruise", "name": "Seine evening cruise", "maps_query": "Bateaux Parisiens, Port de la Bourdonnais, Paris", "category": "romantic", "cant_miss": true,
+      "reason": "An hour gliding past Notre-Dame, the Louvre and the lit-up bridges. Time it to see the tower sparkle from the water.",
+      "price": "€€", "cost": "~€18-25 for a sightseeing cruise; dinner cruises are much more", "best_time": "Leaving around 20:30 or 21:30, to catch a sparkle",
+      "opening": "Dinner cruises serve wine and some meat dishes. A plain sightseeing cruise avoids the halal hassle.",
+      "address": "Port de la Bourdonnais, 75007 Paris", "lat": 48.860502, "lng": 2.29399,
+      "source": "https://www.bateauxparisiens.com", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-sacrecoeur", "name": "Montmartre & Sacré-Cœur", "category": "photo", "cant_miss": true,
+      "reason": "The white basilica on the hill, artists on Place du Tertre, and a view across all of Paris.",
+      "price": "Free", "cost": "Basilica free; dome ~€7", "best_time": "Morning, before the crowds",
+      "opening": "Scam warning: at the foot of the steps, men try to tie a 'friendship bracelet' on your wrist, then demand money. Keep your hands in your pockets and walk on. Take the funicular or the side stairs.",
+      "address": "35 Rue du Chevalier de la Barre, 75018 Paris", "lat": 48.886806, "lng": 2.343015,
+      "source": "https://www.sacre-coeur-montmartre.com", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-louvre", "name": "Louvre", "category": "sight", "cant_miss": true,
+      "reason": "The Mona Lisa, the Winged Victory and the glass pyramid. Pick a few rooms rather than trying to see everything.",
+      "price": "€€", "cost": "€32 pp, the non-EU price (book online)", "best_time": "Your slot: Wed 10 Feb at 09:00, for about 3 hours",
+      "opening": "Closed Tuesdays. The timed ticket from ticket.louvre.fr is non-refundable. From the hotel: metro line 7 from Pont Marie to Palais-Royal–Musée du Louvre.",
+      "address": "Rue de Rivoli, 75001 Paris", "lat": 48.861147, "lng": 2.338028,
+      "source": "https://www.louvre.fr/en/visit/hours-admission", "last_verified": "2026-12-08"
+    },
+    {
+      "id": "par-notredame", "name": "Notre-Dame", "category": "sight", "cant_miss": true,
+      "reason": "Reopened in December 2024 after the fire, gleaming and restored. Entry is free.",
+      "price": "Free", "cost": "Free (timed reservation recommended)", "best_time": "Early morning or late afternoon",
+      "address": "6 Parvis Notre-Dame, 75004 Paris", "lat": 48.852937, "lng": 2.35005,
+      "source": "https://www.notredamedeparis.fr/en/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-vosges", "name": "Marais & Place des Vosges", "maps_query": "Place des Vosges, Paris", "category": "romantic", "cant_miss": true,
+      "reason": "Paris's oldest square, ringed by red-brick arcades. Then get lost in the Marais lanes nearby.",
+      "price": "Free", "cost": "Free", "best_time": "Afternoon",
+      "address": "Place des Vosges, 75004 Paris", "lat": 48.855631, "lng": 2.365535,
+      "source": "https://www.openstreetmap.org/search?query=Place%20des%20Vosges", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-berthillon", "name": "Berthillon (Île Saint-Louis)", "category": "food", "cant_miss": true, "pick": true,
+      "reason": "Paris's legendary ice cream, on the quiet island behind Notre-Dame.",
+      "price": "€", "cost": "~€4-7", "best_time": "Afternoon walk from Notre-Dame",
+      "opening": "Usually Wed-Sun 10:00-20:00, closed Mon and Tue. It's on the hotel's street: go on Sun 7 Feb after check-in, or on Wed 10 Feb. No February closure is listed, but it does close in summer.",
+      "halal": { "status": "safe_backup", "note": "Sorbets and most ice creams are fine. Skip rum-raisin, Grand Marnier and other liqueur flavours." },
+      "address": "29-31 Rue Saint-Louis en l'Île, 75004 Paris", "lat": 48.851708, "lng": 2.356718,
+      "source": "https://www.timeout.com/paris/en/restaurants/berthillon", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-herme", "name": "Pierre Hermé macarons", "category": "food", "cant_miss": true,
+      "reason": "Many call them the best macarons in Paris. Try Ispahan (rose, raspberry, lychee).",
+      "price": "€€", "cost": "~€2.50-3 each, or a small box", "best_time": "Saint-Germain afternoon",
+      "halal": { "status": "unverified", "note": "Gelatin/alcohol aren't published per flavour. Ask in the shop, and avoid flavours named after liqueurs." },
+      "address": "72 Rue Bonaparte, 75006 Paris", "lat": 48.851526, "lng": 2.332785,
+      "source": "https://www.pierreherme.com", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-laduree", "name": "Ladurée (Champs-Élysées)", "category": "food", "cant_miss": false,
+      "reason": "The pastel tea salon. More about the experience and the pretty box than the taste.",
+      "price": "€€", "cost": "~€3 per macaron", "best_time": "Tea time after the Champs-Élysées",
+      "halal": { "status": "unverified", "note": "Ladurée lists alcohol as an allergen in some flavours. Check each flavour on their site or ask." },
+      "address": "75 Avenue des Champs-Élysées, 75008 Paris", "lat": 48.870895, "lng": 2.303003,
+      "source": "https://laduree.com/en/pages/macarons-flavors", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-alexandre", "name": "Pont Alexandre III", "category": "photo", "cant_miss": false,
+      "reason": "The most ornate bridge in Paris, with gold statues and lamps and the Eiffel Tower behind. A beautiful couple photo.",
+      "price": "Free", "cost": "Free", "best_time": "Blue hour",
+      "address": "Pont Alexandre III, 75008 Paris", "lat": 48.86347, "lng": 2.313518,
+      "source": "https://www.openstreetmap.org/search?query=Pont%20Alexandre%20III", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-sainte-chapelle", "name": "Sainte-Chapelle", "category": "sight", "cant_miss": false,
+      "reason": "A jewel-box chapel of floor-to-ceiling stained glass, 5 minutes from Notre-Dame. Magic on a sunny day.",
+      "price": "€", "cost": "~€13-20 (book a slot)", "best_time": "Sunny late morning",
+      "address": "8 Boulevard du Palais, 75001 Paris", "lat": 48.855393, "lng": 2.344994,
+      "source": "https://www.sainte-chapelle.fr/en", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-disney", "name": "Disneyland Paris", "category": "sight", "cant_miss": true, "pick": true,
+      "reason": "Our 8 Feb fairy-tale day. Stay for the evening castle show.",
+      "price": "€€€", "cost": "Dated tickets, roughly €60-120+ pp depending on the date", "best_time": "Arrive at opening, stay until the night show",
+      "opening": "RER A to Marne-la-Vallée-Chessy (~40 min from central Paris). French school holidays start on Sat 6 Feb, so be at the gates for opening and consider Premier Access. Check the show schedule in the Disneyland app.",
+      "halal": { "status": "unverified", "note": "Halal options in the parks change. Plan on veg/fish meals or bring snacks, and ask at the restaurants." },
+      "address": "Boulevard de Parc, 77700 Chessy", "lat": 48.872316, "lng": 2.775712,
+      "source": "https://www.disneylandparis.com", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-mosque", "name": "Grande Mosquée de Paris + tea room", "category": "mosque", "cant_miss": true,
+      "reason": "A stunning 1926 Moorish courtyard mosque. Afterwards, have mint tea and pastries in the tea room, or a tagine in the halal restaurant.",
+      "price": "€", "cost": "Visit ~€3-5; tea + pastry ~€5-8", "best_time": "Afternoon; combine with the Jardin des Plantes",
+      "opening": "Tea room and restaurant hours vary by source, so check before going. The prayer hall is closed to tourists during prayers.",
+      "halal": { "status": "fully_halal", "note": "The mosque's own restaurant and tea room are halal." },
+      "address": "2 bis Place du Puits de l'Ermite, 75005 Paris", "lat": 48.842071, "lng": 2.355103,
+      "source": "https://www.paris.fr/pages/la-grande-mosquee-de-paris-passe-le-cap-des-100-ans-33439", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-asdufallafel", "name": "L'As du Fallafel", "category": "food", "cant_miss": false,
+      "reason": "The famous Marais falafel pitta: crispy, saucy and cheap. Eat it walking to Place des Vosges.",
+      "price": "€", "cost": "~€8-12", "best_time": "Lunch; the takeaway queue moves fast",
+      "opening": "Closed Friday evening and Saturday.",
+      "halal": { "status": "safe_backup", "note": "Get the falafel (vegetarian). The meat is kosher, not halal-certified." },
+      "address": "34 Rue des Rosiers, 75004 Paris", "lat": 48.857415, "lng": 2.359068,
+      "source": "https://www.openstreetmap.org/search?query=L%27As%20du%20Fallafel", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-resto-louvre", "name": "Resto Louvre", "category": "food", "cant_miss": false,
+      "reason": "Halal burgers, fries and simple plates by the Seine, near the Louvre.",
+      "price": "€", "cost": "~€10-18", "best_time": "Lunch on Louvre day",
+      "halal": { "status": "fully_halal", "note": "Zabihah lists it as fully halal, but certification details are missing. Look for a certificate." },
+      "address": "26 Quai du Louvre, 75001 Paris", "lat": 48.859057, "lng": 2.340819,
+      "source": "https://www.zabihah.com/restaurants/cb22a45e-7767-11ef-95ae-6045bdeb9f57/resto-louvre-paris-ile-de-france", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-black-angus", "name": "Black Angus (République)", "category": "food", "cant_miss": false,
+      "reason": "A steakhouse on Place de la République for a proper halal steak dinner, a short walk from the Marais.",
+      "price": "€€€", "cost": "~€30-50 pp", "best_time": "Dinner",
+      "halal": { "status": "unverified", "note": "Reviews on Zabihah say it's halal, but there's no certificate on record. Ask: 'La viande est halal ? Vous avez un certificat ?'" },
+      "address": "8 Place de la République, 75011 Paris", "lat": 48.866745, "lng": 2.365628,
+      "source": "https://www.zabihah.com/restaurants/3ba3874c-1b52-4c2a-8b8e-9e28b8145a87/black-angus-paris-11th-r", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-big-corner", "name": "Big Corner Burger", "category": "food", "cant_miss": false,
+      "reason": "Gourmet halal burgers in the 19th arrondissement, near Canal de l'Ourcq and Parc de la Villette.",
+      "price": "€", "cost": "~€12-18", "best_time": "Casual dinner",
+      "halal": { "status": "fully_halal", "note": "Zabihah: Muslim owners, all food certified halal." },
+      "address": "143 Avenue Jean Jaurès, 75019 Paris", "lat": 48.886699, "lng": 2.384559,
+      "source": "https://www.zabihah.com/restaurants/cb3271c2-7767-11ef-95ae-6045bdeb9f57/big-corner-burger-paris-ile-de-france", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "par-haussmann", "name": "Galeries Lafayette & Printemps", "maps_query": "Galeries Lafayette Haussmann, Paris", "category": "sight", "cant_miss": true,
+      "reason": "The two grand department stores side by side on Boulevard Haussmann. Look up at the Lafayette glass dome, then ride up to the rooftop terrace for a free view of Paris (weather permitting).",
+      "price": "Free", "cost": "Free to visit", "best_time": "Tue 9 Feb",
+      "opening": "Tax-free: spend over €100 in one store on the same day and ask for the détaxe form at the welcome desk. Validate it at a PABLO kiosk at the airport before check-in.",
+      "address": "40 Boulevard Haussmann, 75009 Paris (Printemps is at no. 64)", "lat": 48.87372, "lng": 2.331653,
+      "source": "https://haussmann.galerieslafayette.com/en/"
+    },
+    {
+      "id": "par-arc", "name": "Arc de Triomphe", "category": "photo", "cant_miss": false,
+      "reason": "At the top of the Champs-Élysées, with twelve avenues fanning out below the rooftop. Your 2CV tour passes it on Wed 10 Feb.",
+      "price": "€€", "cost": "Rooftop ticket on paris-arc-de-triomphe.fr", "best_time": "Dusk, when the avenues light up",
+      "opening": "Reach it through the underpass from the Champs-Élysées. Never try to cross the roundabout.",
+      "address": "Place Charles de Gaulle, 75008 Paris", "lat": 48.873785, "lng": 2.295025,
+      "source": "https://www.paris-arc-de-triomphe.fr/en"
+    },
+    {
+      "id": "par-versailles", "name": "Palace of Versailles", "maps_query": "Château de Versailles", "category": "sight", "cant_miss": true,
+      "reason": "The Hall of Mirrors and the royal apartments, then Marie-Antoinette's Trianon and the gardens.",
+      "price": "€€", "cost": "Passport ticket (palace, Trianon and gardens): €27 pp in low season", "best_time": "Thu 11 Feb: palace at 09:00, Trianon from 12:00",
+      "opening": "Palace 09:00-17:30, Trianon 12:00-17:30, closed Mondays. The 09:00 ticket is non-refundable. RER C to Versailles Château Rive Gauche takes about 45 minutes from Saint-Michel–Notre-Dame.",
+      "address": "Place d'Armes, 78000 Versailles", "lat": 48.804425, "lng": 2.120285,
+      "source": "https://en.chateauversailles.fr/plan-your-visit/tickets-and-prices", "last_verified": "2026-12-08"
+    }
+  ]
+}

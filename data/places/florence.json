@@ -1,0 +1,85 @@
+{
+  "city": "florence",
+  "updated": "2026-12-08",
+  "places": [
+    {
+      "id": "flo-michelangelo", "name": "Piazzale Michelangelo at sunset", "maps_query": "Piazzale Michelangelo, Firenze", "category": "romantic", "cant_miss": true, "pick": true,
+      "reason": "The postcard view of Florence: the Duomo, Ponte Vecchio and the hills turning gold. The best goodbye before the evening train.",
+      "price": "Free", "cost": "Free (bus 12/13, or a 20-min uphill walk from Ponte Vecchio)", "best_time": "Sunset, about 17:20 at the end of January",
+      "opening": "Allow 25 minutes to get back down to Santa Maria Novella for the Venice train.",
+      "address": "Piazzale Michelangelo, 50125 Firenze", "lat": 43.762828, "lng": 11.264993,
+      "source": "https://www.openstreetmap.org/search?query=Piazzale%20Michelangelo", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "flo-duomo", "name": "Duomo (Santa Maria del Fiore)", "category": "sight", "cant_miss": true,
+      "reason": "Brunelleschi's dome and the striped marble façade. Breathtaking even from outside, and the cathedral itself is free.",
+      "price": "€€", "cost": "Cathedral free; dome climb and pass roughly €20-30", "best_time": "Morning, as soon as you arrive",
+      "opening": "The dome climb (463 steps) needs a timed booking on duomo.firenze.it, so book a few days ahead.",
+      "address": "Piazza del Duomo, 50122 Firenze", "lat": 43.773102, "lng": 11.256574,
+      "source": "https://duomo.firenze.it/en/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "flo-pontevecchio", "name": "Ponte Vecchio", "category": "photo", "cant_miss": true,
+      "reason": "The medieval bridge lined with jewellers' shops. The best photo is from the next bridge downstream (Ponte Santa Trinita).",
+      "price": "Free", "cost": "Free", "best_time": "Late afternoon light",
+      "address": "Ponte Vecchio, 50125 Firenze", "lat": 43.768031, "lng": 11.253161,
+      "source": "https://www.openstreetmap.org/search?query=Ponte%20Vecchio%20Firenze", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "flo-signoria", "name": "Piazza della Signoria", "category": "sight", "cant_miss": true,
+      "reason": "Florence's open-air sculpture gallery: the David replica, Neptune and the Loggia dei Lanzi, between the Duomo and the bridge.",
+      "price": "Free", "cost": "Free", "best_time": "Any time; on the walk from the Duomo to Ponte Vecchio",
+      "address": "Piazza della Signoria, 50122 Firenze", "lat": 43.769574, "lng": 11.255864,
+      "source": "https://www.openstreetmap.org/search?query=Piazza%20della%20Signoria", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "flo-vivoli", "name": "Vivoli", "category": "food", "cant_miss": true, "pick": true,
+      "reason": "One of Florence's oldest gelaterias, tucked in a tiny lane near Santa Croce.",
+      "price": "€", "cost": "~€3-5", "best_time": "Afternoon",
+      "opening": "Usually closed on Mondays; 30 Jan 2027 is a Saturday, so it should be open. Hours vary by source.",
+      "halal": { "status": "safe_backup", "note": "Gelato is fine. Skip rum, zabaione and liqueur flavours." },
+      "address": "Via dell'Isola delle Stinche 7r, 50122 Firenze", "lat": 43.769939, "lng": 11.260106,
+      "source": "https://www.reidsitaly.com/destinations/tuscany/florence/dining/vivoli.html", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "flo-gusta", "name": "Gusta Pizza", "category": "food", "cant_miss": true,
+      "reason": "The pizza place travel forums recommend again and again: thick-rimmed, cheap and delicious, in Oltrarno just past Ponte Vecchio.",
+      "price": "€", "cost": "~€8-12 a pizza", "best_time": "Lunch, before you climb to Piazzale Michelangelo",
+      "opening": "Casual counter service, so expect a queue at peak times.",
+      "halal": { "status": "safe_backup", "note": "Margherita or vegetable pizzas. Skip the salame and prosciutto toppings." },
+      "address": "Via Maggio 46r, 50125 Firenze", "lat": 43.7665, "lng": 11.248704,
+      "source": "https://community.ricksteves.com/travel-forum/italy/best-pizza-in-florence", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "flo-pizzaiuolo", "name": "Il Pizzaiuolo", "category": "food", "cant_miss": false,
+      "reason": "Neapolitan-style pizza near Santa Croce: soft, puffy and charred.",
+      "price": "€", "cost": "~€10-15", "best_time": "Lunch",
+      "halal": { "status": "safe_backup", "note": "Margherita, marinara or seafood pizza." },
+      "address": "Via de' Macci 113r, 50122 Firenze", "lat": 43.77113, "lng": 11.266232,
+      "source": "https://www.eatingeurope.com/blog/best-pizzas-in-florence", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "flo-uffizi", "name": "Uffizi Gallery", "category": "sight", "cant_miss": false,
+      "reason": "Botticelli's Birth of Venus. Only worth it on a day stop if you love art: it takes 2-3 hours.",
+      "price": "€€", "cost": "~€25-30 booked", "best_time": "Book a morning slot",
+      "opening": "Closed Mondays. Timed booking on uffizi.it is strongly advised.",
+      "address": "Piazzale degli Uffizi 6, 50122 Firenze", "lat": 43.768313, "lng": 11.255801,
+      "source": "https://www.uffizi.it/en", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "flo-pak-halal", "name": "Pak Halal Kebab", "category": "food", "cant_miss": false,
+      "reason": "Halal kebab and curry right outside Mercato Centrale, 3 minutes from the station: handy before the train.",
+      "price": "€", "cost": "~€6-12", "best_time": "Quick bite near the station",
+      "halal": { "status": "fully_halal", "note": "Self-declared halal (in the name), and listed in halal guides." },
+      "address": "Piazza del Mercato Centrale 6r, 50123 Firenze", "lat": 43.777011, "lng": 11.25353,
+      "source": "https://halalspy.com/halal-food-guide/europe/florence/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "flo-oltrarno", "name": "Oltrarno & Santo Spirito", "maps_query": "Piazza Santo Spirito, Firenze", "category": "romantic", "cant_miss": true,
+      "reason": "Cross the Ponte Vecchio into the artisans' quarter: workshops, quiet lanes and the Santo Spirito square. From here it's uphill to Piazzale Michelangelo for sunset.",
+      "price": "Free", "cost": "Free to wander", "best_time": "Afternoon, before the walk up for sunset",
+      "address": "Piazza Santo Spirito, 50125 Firenze", "lat": 43.766735, "lng": 11.247722,
+      "source": "https://www.openstreetmap.org/search?query=Piazza%20Santo%20Spirito%20Firenze", "last_verified": "2026-12-08"
+    }
+  ]
+}

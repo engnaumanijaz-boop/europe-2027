@@ -1,0 +1,211 @@
+{
+  "city": "rome",
+  "updated": "2026-12-08",
+  "places": [
+    {
+      "id": "rome-giolitti", "name": "Giolitti", "category": "food", "cant_miss": true, "pick": true,
+      "reason": "Rome's classic gelateria since 1900, just past the Pantheon.",
+      "price": "€", "cost": "~€4-5 a cone", "best_time": "Late evening after dinner. Pay at the till first, then take your receipt to the counter.",
+      "opening": "Usually open late every day; hours aren't published, so check on the day.",
+      "halal": { "status": "safe_backup", "note": "Gelato is generally fine. Skip rum, zabaione and liqueur flavours, and ask about gelatin in the cakes." },
+      "address": "Via degli Uffici del Vicario 40, 00186 Roma", "lat": 41.901057, "lng": 12.477248,
+      "source": "https://turismoroma.it/en/places/giolitti", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-fatamorgana", "name": "Fatamorgana (Monti)", "category": "food", "cant_miss": true,
+      "reason": "A gelato alternative to compare: creative, natural flavours, many gluten-free. It's in pretty Monti, near the Colosseum.",
+      "price": "€", "cost": "~€3-5", "best_time": "Afternoon, after the Colosseum",
+      "opening": "Opens around 13:30 on weekdays, later at weekends. Hours vary.",
+      "halal": { "status": "safe_backup", "note": "Ask about alcohol in flavours like 'wine' or 'rum' sorbets." },
+      "address": "Piazza degli Zingari 5, 00184 Roma", "lat": 41.895619, "lng": 12.493245,
+      "source": "https://www.afar.com/places/gelateria-fatamorgana-rome", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-teatro", "name": "Gelateria del Teatro", "category": "food", "cant_miss": false,
+      "reason": "Another gelato to compare: made in front of you on the lovely Via dei Coronari, near Piazza Navona.",
+      "price": "€", "cost": "~€3-5", "best_time": "Combine with the evening walk to Piazza Navona",
+      "opening": "Roughly 10:30/11:00 to 22:30/23:00 daily. Sources differ.",
+      "halal": { "status": "safe_backup", "note": "Same gelato rules: avoid alcohol flavours." },
+      "address": "Via dei Coronari 65/66, 00186 Roma", "lat": 41.900469, "lng": 12.46957,
+      "source": "https://www.openstreetmap.org/search?query=Gelateria%20del%20Teatro%20Roma", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-trevi", "name": "Trevi Fountain", "category": "romantic", "cant_miss": true,
+      "reason": "Toss a coin over your shoulder together: tradition says it brings you back to Rome.",
+      "price": "€", "cost": "€2 to go down to the basin by day (fee runs to end of 2027); free to view from the piazza",
+      "best_time": "Very late at night or before 8:00, when it's almost empty",
+      "opening": "Ticketed access roughly 9:00-22:00 (hours reported differently; check fontanaditrevi.roma.it). Outside those hours it's free.",
+      "address": "Piazza di Trevi, 00187 Roma", "lat": 41.900978, "lng": 12.483285,
+      "source": "https://www.turismoroma.it/en/news/trevi-fountain-new-entry-fee-one-romes-symbols", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-pantheon", "name": "Pantheon", "category": "sight", "cant_miss": true,
+      "reason": "A 2,000-year-old dome with an open eye to the sky, in the heart of the old centre.",
+      "price": "€", "cost": "€7 (from July 2026)", "best_time": "Right at opening, or at night from the piazza outside",
+      "opening": "Roughly 9:00-19:00, last entry 18:30. Hours change for religious services. Book online, as tickets release about a month ahead.",
+      "address": "Piazza della Rotonda, 00186 Roma", "lat": 41.898616, "lng": 12.476833,
+      "source": "https://direzionemuseiroma.cultura.gov.it/en/pantheon", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-colosseum", "name": "Colosseum & Roman Forum", "category": "sight", "cant_miss": true,
+      "reason": "The icon. One timed ticket covers the Colosseum, Forum and Palatine Hill.",
+      "price": "€€", "cost": "~€18+ (more for arena/underground)", "best_time": "The first slot of the morning",
+      "opening": "Must book: tickets go on sale 30 days ahead on ticketing.colosseo.it, and underground slots sell out fast. Winter closing is early afternoon (around 16:30), so check the site.",
+      "address": "Piazza del Colosseo, 00184 Roma", "lat": 41.890257, "lng": 12.492384,
+      "source": "https://colosseo.it/en/visit/opening-times-and-tickets/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-spanish-steps", "name": "Spanish Steps", "category": "photo", "cant_miss": true,
+      "reason": "A classic photo from the top by Trinità dei Monti, looking down Via Condotti.",
+      "price": "Free", "cost": "Free", "best_time": "Early morning for empty steps; evening for city lights",
+      "opening": "Sitting on the steps is banned and fined. Stand for photos.",
+      "address": "Piazza di Spagna, 00187 Roma", "lat": 41.906391, "lng": 12.483082,
+      "source": "https://www.openstreetmap.org/search?query=Scalinata%20di%20Trinit%C3%A0%20dei%20Monti", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-trastevere", "name": "Trastevere in the evening", "maps_query": "Piazza di Santa Maria in Trastevere, Roma", "category": "romantic", "cant_miss": true,
+      "reason": "Ivy-covered lanes, fairy lights and buzzing piazzas. The best evening wander in Rome.",
+      "price": "Free", "cost": "Free to wander", "best_time": "From sunset until late",
+      "opening": "Restaurants here are mostly not halal. Pick pizza margherita, seafood or veg, or eat near Termini first.",
+      "halal": { "status": "safe_backup", "note": "Plenty of seafood/veg choices. Avoid cured meats and guanciale pastas." },
+      "address": "Piazza di Santa Maria in Trastevere, 00153 Roma", "lat": 41.889564, "lng": 12.470508,
+      "source": "https://www.openstreetmap.org/search?query=Piazza%20di%20Santa%20Maria%20in%20Trastevere", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-navona", "name": "Piazza Navona", "category": "sight", "cant_miss": true,
+      "reason": "Bernini's Fountain of the Four Rivers in a grand oval piazza, a short walk from the Pantheon.",
+      "price": "Free", "cost": "Free", "best_time": "Evening, when the fountains are lit",
+      "address": "Piazza Navona, 00186 Roma", "lat": 41.898928, "lng": 12.473118,
+      "source": "https://www.openstreetmap.org/search?query=Piazza%20Navona", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-stpeters", "name": "St Peter's Basilica & dome climb", "category": "sight", "cant_miss": true,
+      "reason": "The basilica is free. Climbing the dome (551 steps, or a lift for the first part) gives the best view over Rome.",
+      "price": "€", "cost": "Basilica free; dome roughly €10-17 (stairs/lift)",
+      "best_time": "Before 8:30 to beat the security queue. Friday morning works before Jummah.",
+      "opening": "Shoulders and knees must be covered. Check dome hours and any closures for ceremonies on vatican.va.",
+      "address": "Piazza San Pietro, 00120 Città del Vaticano", "lat": 41.902157, "lng": 12.45371,
+      "source": "https://www.vatican.va/various/basiliche/san_pietro/index_en.html", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-vatican-museums", "name": "Vatican Museums & Sistine Chapel", "category": "sight", "cant_miss": false,
+      "reason": "Michelangelo's ceiling. Worth it if you have the energy for a half day.",
+      "price": "€€", "cost": "~€20-25 booked online",
+      "best_time": "First slot, or a Friday evening opening if one is offered",
+      "opening": "Closed on Sundays (except the last Sunday of the month). Book on museivaticani.va.",
+      "address": "Viale Vaticano, 00165 Roma", "lat": 41.906907, "lng": 12.452931,
+      "source": "https://www.museivaticani.va", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-orange-garden", "name": "Orange Garden (Giardino degli Aranci) + Aventine Keyhole", "maps_query": "Giardino degli Aranci, Roma", "category": "romantic", "cant_miss": true,
+      "reason": "A quiet terrace of orange trees with a sunset view over the domes. Two minutes away, peek through the Knights of Malta keyhole at St Peter's.",
+      "price": "Free", "cost": "Free", "best_time": "Sunset (around 17:20 in late January)",
+      "opening": "The garden opens at dawn and closes in the evening, earlier in winter. Expect a short queue at the keyhole.",
+      "address": "Piazza Pietro d'Illiria, 00153 Roma", "lat": 41.884926, "lng": 12.480451,
+      "source": "https://www.openstreetmap.org/search?query=Giardino%20degli%20Aranci%20Roma", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-mosque", "name": "Great Mosque of Rome (Grande Moschea)", "category": "mosque", "cant_miss": true,
+      "reason": "One of the largest mosques in Europe, with a beautiful interior. Our Jummah on Friday 29 Jan.",
+      "price": "Free", "cost": "Free", "best_time": "Jummah, Fri 29 Jan. Arrive early.",
+      "opening": "Open for Jummah without an appointment. Tourist visits are on limited days, so call 06 808 2258. Taxi about 15 min from the centre, or the Roma-Viterbo train to Campi Sportivi.",
+      "halal": { "status": "not_applicable" },
+      "address": "Viale della Moschea 85, 00197 Roma", "lat": 41.935343, "lng": 12.495316,
+      "source": "https://turismoroma.it/en/places/mosque", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-emma", "name": "Emma: pizza & cucina", "category": "food", "cant_miss": true,
+      "reason": "Thin, crisp Roman pizza in a lovely room, a few streets from the Pantheon. Forum regulars call it one of their best meals in Rome.",
+      "price": "€€", "cost": "~€15-25 pp", "best_time": "First-night dinner when you're tired: it's a 2-minute walk",
+      "opening": "Book a table for the evening. It gets busy.",
+      "halal": { "status": "safe_backup", "note": "Order margherita, marinara, vegetable or seafood pizza, or cacio e pepe. Avoid anything with salumi, guanciale or 'carne'." },
+      "address": "Via del Monte della Farina 28, 00186 Roma", "lat": 41.894761, "lng": 12.475209,
+      "source": "https://turismoroma.it/en/hospitality/emma-1", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-daremo", "name": "Pizzeria Da Remo (Testaccio)", "category": "food", "cant_miss": false,
+      "reason": "The pizza forums keep naming: a loud, cheap, classic Roman pizzeria loved by locals.",
+      "price": "€", "cost": "~€10-15 pp", "best_time": "Dinner only. Arrive at opening or expect a queue.",
+      "opening": "Hectic, no frills, and probably cash-friendly. Not a quiet romantic spot, but a real Roman night.",
+      "halal": { "status": "safe_backup", "note": "Margherita, marinara, funghi or ortolana pizzas. Fried supplì often contain meat ragù, so ask." },
+      "address": "Piazza di Santa Maria Liberatrice 44, 00153 Roma", "lat": 41.880927, "lng": 12.475348,
+      "source": "https://www.timeout.com/rome/restaurants/pizzeria-da-remo", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-trilussa", "name": "Taverna Trilussa", "category": "romantic", "cant_miss": false,
+      "reason": "A Trastevere trattoria that couples on the travel forums pick for an anniversary or last-night dinner. Pasta comes to the table in the pan.",
+      "price": "€€€", "cost": "~€40-60 pp", "best_time": "Evening; book ahead",
+      "halal": { "status": "safe_backup", "note": "Lots of pork-based Roman classics. Choose seafood pasta, cacio e pepe or vegetable dishes, and check the sauce has no wine." },
+      "address": "Via del Politeama 25, 00153 Roma", "lat": 41.890672, "lng": 12.471124,
+      "source": "https://community.ricksteves.com/travel-forum/italy/anniversary-in-rome", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-imago", "name": "Imago (Hotel Hassler rooftop)", "category": "romantic", "cant_miss": false,
+      "reason": "A splurge: fine dining at the top of the Spanish Steps, with all of Rome's domes through the windows. A forum favourite for a once-in-a-lifetime dinner.",
+      "price": "€€€€", "cost": "Michelin-level tasting menus; check the current price when booking", "best_time": "Book a sunset table",
+      "opening": "Book weeks ahead. Say when booking that you need a no-pork, no-alcohol tasting menu (seafood/veg).",
+      "halal": { "status": "safe_backup", "note": "Ask for a seafood/veg tasting menu with no pork or alcohol in the cooking." },
+      "address": "Piazza della Trinità dei Monti 6, 00187 Roma", "lat": 41.905986, "lng": 12.483692,
+      "source": "https://community.ricksteves.com/travel-forum/italy/romantic-dinner-in-rome", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-pincio", "name": "Pincio Terrace", "category": "photo", "cant_miss": false,
+      "reason": "A panoramic terrace over Piazza del Popolo, with St Peter's dome on the skyline. A free sunset spot near the Spanish Steps.",
+      "price": "Free", "cost": "Free", "best_time": "Sunset",
+      "address": "Piazzale Napoleone I, 00197 Roma", "lat": 41.911197, "lng": 12.478442,
+      "source": "https://www.openstreetmap.org/search?query=Piazzale%20Napoleone%20I%20Roma", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-termini-halaal", "name": "Termini Halaal Food", "category": "food", "cant_miss": false,
+      "reason": "Pakistani/Bangladeshi curries and grills by Termini. Reliable and cheap rather than fancy.",
+      "price": "€", "cost": "~€8-15 per person", "best_time": "Lunch on the Colosseum/Termini day",
+      "opening": "Reviews are mixed (around 3.5/5). Check it's open on Google Maps before going.",
+      "halal": { "status": "fully_halal", "note": "Listed as halal on Zabihah. Confirm the certificate in the window." },
+      "address": "Via Daniele Manin 2b, 00185 Roma", "lat": 41.900145, "lng": 12.500597,
+      "source": "https://www.zabihah.com/restaurants/cb0ecd6c-7767-11ef-95ae-6045bdeb9f57/termini-halaal-food-rome-lazio", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-boualem", "name": "Chez Boualem: Pizza Kebab Hamburger Halal", "category": "food", "cant_miss": false,
+      "reason": "Halal pizza, a rare treat in Rome, in Monti, a short walk from the Colosseum.",
+      "price": "€", "cost": "~€6-12", "best_time": "Quick lunch or dinner near Monti",
+      "opening": "Small takeaway-style place. The street number isn't confirmed, so the pin is at street level. Check Google Maps.",
+      "halal": { "status": "fully_halal", "note": "Self-declared halal (in the name). Listed by Rome's tourism board and Zabihah." },
+      "address": "Via di San Martino ai Monti, 00184 Roma", "lat": 41.895505, "lng": 12.498291,
+      "source": "https://www.turismoroma.it/en/node/170814", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-peri-peri", "name": "Peri Peri Grill", "category": "food", "cant_miss": false,
+      "reason": "Grilled chicken, plus pizza and pasta, near Termini. Open late.",
+      "price": "€", "cost": "~€8-15", "best_time": "Late dinner",
+      "opening": "Reported open daily from early morning until after midnight.",
+      "halal": { "status": "unverified", "note": "Halal guides say it uses halal meat, but I couldn't confirm a certificate. Ask: 'La carne è halal?'" },
+      "address": "Via Marghera 11/B, 00185 Roma", "lat": 41.902119, "lng": 12.503266,
+      "source": "https://halalspy.com/halal-food-guide/europe/rome/", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-gandhi", "name": "Gandhi 2 (Indian)", "category": "food", "cant_miss": false,
+      "reason": "Indian curries between Monti and Termini, if you're craving something familiar.",
+      "price": "€€", "cost": "~€15-25", "best_time": "Dinner",
+      "halal": { "status": "unverified", "note": "One guide mentions halal curries. Ask which meats are halal." },
+      "address": "Via Genova 29/A, 00184 Roma", "lat": 41.898878, "lng": 12.492508,
+      "source": "https://www.openstreetmap.org/search?query=Gandhi%202%20Via%20Genova%20Roma", "last_verified": "2026-12-03"
+    },
+    {
+      "id": "rome-borghese", "name": "Villa Borghese gardens", "maps_query": "Villa Borghese, Roma", "category": "romantic", "cant_miss": true,
+      "reason": "Rome's central park: pine avenues, a little lake with a temple on its island, and the Pincio terrace above Piazza del Popolo. The Galleria Borghese (Bernini, Caravaggio) is inside the park.",
+      "price": "Free", "cost": "Park free. The Galleria Borghese is timed entry only, so book ahead if you want it",
+      "best_time": "Fri 29 Jan, after the Vatican. The Great Mosque is about 10 minutes away by taxi",
+      "address": "Villa Borghese, 00197 Roma", "lat": 41.913, "lng": 12.485,
+      "source": "https://www.openstreetmap.org/search?query=Villa%20Borghese%20Roma", "last_verified": "2026-12-08"
+    },
+    {
+      "id": "rome-tramjazz", "name": "TramJazz dinner", "category": "romantic", "cant_miss": true,
+      "reason": "Dinner and live jazz aboard a vintage tram, rolling through Rome at night.",
+      "price": "€€€", "cost": "Set price per person: see tramjazz.com", "best_time": "Fri 29 Jan, evening",
+      "opening": "Leaves from Piazza di Porta Maggiore, usually at 21:00, for about 3 hours. Confirm the time when you book.",
+      "halal": { "status": "unverified", "note": "Set menu. Ask for the fish or vegetarian menu when you book. Wine is served." },
+      "address": "Piazza di Porta Maggiore, 00185 Roma", "lat": 41.890872, "lng": 12.514257,
+      "source": "https://turismoroma.it/en/places/tramjazz", "last_verified": "2026-12-08"
+    }
+  ]
+}
