@@ -55,6 +55,29 @@ export function halalTag(p) {
   return tag(HALAL[s] || s, HALAL_TONE[s]);
 }
 
+/** Where a to-do's tick is saved. Give an item an "id" in itinerary.json so the tick survives rewording. */
+export const todoKey = t => 'todo:' + (t.id || t.what);
+
+/** "Before you fly": open items with a tick; ticked items fold away under "Done" (tap again to undo). */
+export function todoList(itin, date, done) {
+  const all = [...(itin.todo || [])].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
+  const open = all.filter(t => !done.has(todoKey(t))), closed = all.filter(t => done.has(todoKey(t)));
+  const row = (t, isDone) => {
+    const late = !isDone && t.due && t.due < date;
+    const soon = !isDone && t.due && !late && daysBetween(date, t.due) <= 14;
+    const when = t.due ? (isDone ? shortDate(t.due) : late ? 'Overdue' : 'By ' + shortDate(t.due)) : '';
+    return `<li class="${[late && 'late', soon && 'soon', isDone && 'done'].filter(Boolean).join(' ')}"><time>${esc(when)}</time>
+      <span>${esc(t.what)}${t.note && !isDone ? `<small>${esc(t.note)}</small>` : ''}</span>
+      <button type="button" class="tick" data-todo="${esc(todoKey(t))}" aria-pressed="${isDone}" aria-label="${isDone ? 'Not done yet' : 'Done'}: ${esc(t.what)}"></button></li>`;
+  };
+  return {
+    open: open.length,
+    html: `${open.length ? `<ol class="timetable todos">${open.map(t => row(t, false)).join('')}</ol>` : '<p class="empty">All done.</p>'}
+      ${closed.length ? `<details class="fold todo-done"><summary><span class="f-date">Done</span><span class="f-route">${closed.length} ticked off</span><span class="f-time">Tap a tick to bring one back</span></summary>
+        <ol class="timetable todos">${closed.map(t => row(t, true)).join('')}</ol></details>` : ''}`,
+  };
+}
+
 /** Section label: small capitals, with an optional note on the right (pass it escaped). */
 export function label(text, aside = '') {
   return `<h2 class="label"><span>${esc(text)}</span>${aside ? `<small>${aside}</small>` : ''}</h2>`;

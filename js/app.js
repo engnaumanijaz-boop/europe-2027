@@ -10,7 +10,7 @@ import halal from './views/halal.js';
 import prayer from './views/prayer.js';
 import journey from './views/journey.js';
 
-export const APP_VERSION = '2.1.0';
+export const APP_VERSION = '2.2.0';
 const VIEWS = { today, must, near, halal, prayer, trip: journey };
 // Six labels must fit across a 320px screen in any fallback font, so keep them short.
 const TABS = [['today', 'Today'], ['must', 'Sights'], ['near', 'Near'], ['halal', 'Eat'], ['prayer', 'Pray'], ['trip', 'Trip']];
