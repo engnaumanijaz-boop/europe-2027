@@ -1,34 +1,25 @@
-// Service worker: offline shell + data, and a capped cache of map tiles you've viewed.
-// Bump VERSION whenever you change code/CSS so phones pick up the new version.
-const VERSION = 'v2.2.0';
+// Service worker: keeps the app itself on the phone, plus the map tiles you've looked at.
+// The trip files are looked after by js/data.js, which checks them before it replaces the saved copy.
+// Bump VERSION whenever you change code or CSS, so phones pick up the new version. It's the only place it's written.
+const VERSION = 'v2.3.0';
 const SHELL = `shell-${VERSION}`;
-const DATA = 'data';      // not versioned: data survives app updates
 const TILES = 'tiles';
-const MAX_TILES = 2500;   // ~40-60 MB at most
+const MAX_TILES = 2500; // ~40-60 MB at most
 
+// Everything the app needs offline. A file missing here breaks offline use; tools/validate.ps1 checks the list.
 const SHELL_FILES = [
-  './', './index.html', './manifest.webmanifest', './css/app.css',
-  './js/app.js', './js/trip.js', './js/geo.js', './js/prayer.js', './js/overpass.js', './js/ui.js',
-  './js/views/today.js', './js/views/must.js', './js/views/near.js', './js/views/halal.js', './js/views/prayer.js',
-  './js/views/journey.js',
+  './', './manifest.webmanifest', './css/app.css', './icons/icon-192.png',
+  './js/app.js', './js/state.js', './js/data.js', './js/back.js', './js/trip.js', './js/geo.js', './js/prayer.js',
+  './js/ui.js', './js/overpass.js', './js/live.js',
+  './js/views/today.js', './js/views/must.js', './js/views/near.js', './js/views/halal.js', './js/views/prayer.js', './js/views/journey.js',
   './vendor/leaflet.js', './vendor/leaflet.css',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/icon-maskable-512.png',
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const shell = await caches.open(SHELL);
-    await shell.addAll(SHELL_FILES.map(u => new Request(u, { cache: 'reload' })));
-    // Pre-cache all trip data: the itinerary, every city file it lists, and help.json (phrases, emergency numbers).
-    const data = await caches.open(DATA);
-    const res = await fetch('./data/itinerary.json', { cache: 'reload' });
-    await data.put('./data/itinerary.json', res.clone());
-    const itin = await res.json();
-    const files = [...itin.stops.filter(s => s.places).map(s => './' + s.places), './data/help.json'];
-    await Promise.all(files.map(async f => {
-      const r = await fetch(f, { cache: 'reload' });
-      if (r.ok) await data.put(f, r);
-    }));
+    // 'no-cache' asks the server whether each file changed, so only changed ones are downloaded again.
+    await shell.addAll(SHELL_FILES.map(u => new Request(u, { cache: 'no-cache' })));
     await self.skipWaiting();
   })());
 });
@@ -43,68 +34,34 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  const req = event.request;
+  const req = event.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-
-  // Map tiles: cache-first; only tiles actually viewed get stored (no bulk prefetch, per OSM policy).
-  if (url.hostname === 'tile.openstreetmap.org') {
-    event.respondWith(tile(req));
-    return;
-  }
-  if (url.origin !== self.location.origin) return;
-
-  // Trip data: network-first so edits on GitHub reach the phone; fall back to cache offline.
-  if (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) {
-    event.respondWith((async () => {
-      const cache = await caches.open(DATA);
-      const key = '.' + url.pathname.slice(url.pathname.indexOf('/data/'));
-      try {
-        const fresh = await fetch(req, { cache: 'no-cache' });
-        if (fresh.ok) await cache.put(key, fresh.clone());
-        return fresh;
-      } catch {
-        return (await cache.match(key)) || Response.error();
-      }
-    })());
-    return;
-  }
-
-  // App shell: cache-first (fast + offline), network as fallback.
-  event.respondWith((async () => {
-    const cached = await caches.match(req, { ignoreSearch: true });
-    if (cached) return cached;
-    try {
-      return await fetch(req);
-    } catch {
-      if (req.mode === 'navigate') return caches.match('./index.html');
-      return Response.error();
-    }
-  })());
+  if (url.hostname === 'tile.openstreetmap.org') event.respondWith(tile(req));
+  else if (url.origin === self.location.origin && !url.pathname.includes('/data/')) event.respondWith(shellFile(req, url));
 });
 
+/** The app's own files: from the phone, else from the web. */
+async function shellFile(req, url) {
+  const shell = await caches.open(SHELL);
+  const hit = await shell.match(url.pathname.endsWith('/index.html') ? './' : req, { ignoreSearch: true });
+  return hit || fetch(req);
+}
+
+/** Map tiles: from the phone if you've seen them before. Only viewed tiles are stored (no bulk download, per OSM policy). */
 async function tile(req) {
   const cache = await caches.open(TILES);
   const hit = await cache.match(req);
   if (hit) return hit;
-  try {
-    const res = await fetch(req);
-    if (res.ok) {
-      await cache.put(req, res.clone());
-      trimTiles(cache);
-    }
-    return res;
-  } catch {
-    return Response.error();
+  const res = await fetch(req);
+  if (res.ok) {
+    await cache.put(req, res.clone());
+    if (stored++ % 50 === 0) trimTiles(cache); // counting thousands of tiles is slow, so not for every one
   }
+  return res;
 }
 
-let trimming = false;
+let stored = 0;
 async function trimTiles(cache) {
-  if (trimming) return;
-  trimming = true;
-  try {
-    const keys = await cache.keys();
-    for (let i = 0; i < keys.length - MAX_TILES; i++) await cache.delete(keys[i]);
-  } finally { trimming = false; }
+  const keys = await cache.keys();
+  for (let i = 0; i < keys.length - MAX_TILES; i++) await cache.delete(keys[i]); // oldest first
 }

@@ -17,7 +17,7 @@ European station signs, paper tickets and departure boards, not from generic app
   lightness.
 - **Tap targets: 48px for the main controls** (buttons, segmented controls, ticks, links, inputs),
   and never under 44px (the update banner and toast buttons, the settings gear). The exception is
-  a link inside a line of text, like "Book on coopculture.it". Primary actions are full width at
+  a link inside a line of text, like "Book on trenitalia.com". Primary actions are full width at
   the bottom of their block.
 - **Copy:** plain, short, second person ("you"). No "I", no hype words, no exclamation marks.
 
@@ -61,7 +61,15 @@ European station signs, paper tickets and departure boards, not from generic app
   alternative and where to book below the perforation, passengers line at the foot.
 - **Departure board** (prayer times, next prayer): near-black panel, yellow monospace rows; the next
   prayer is inverted (black on yellow); past rows are dimmed.
-- **Timetable** (today's plan, bookings, to-dos): time column plus text, next item marked. A day
+- **Day strip** (the plan on Today): a segmented control that scrolls sideways, one button per day of
+  the trip. The current date reads "Today". Changing the day never moves the page.
+- **Tick list** (to-dos, still to book): a timetable with a 48px tick on the right. Ticked rows fold away
+  under "Done" or "Booked by you" and can be brought back.
+- **Folds** (tickets, phrases, rates, emergency numbers per country): a hairline row that opens in place.
+  Each has a `data-k` name, so it stays open when the page refreshes.
+- **Wide screens** (700px and up, the unfolded Fold): Today and Trip split into two columns (`.cols`),
+  what you need now on the left; place lists run two across. The sign keeps its full width.
+- **Timetable** (the day's plan, settled bookings): time column plus text, next item marked. A day
   with no times at all drops the time column. In bookings the status sits in a capped right-hand
   column and wraps onto two lines when it's long.
 - **Place row:** tick square, name, meta line (category, price, pick flag, distance), reason,
