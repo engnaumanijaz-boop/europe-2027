@@ -1,9 +1,8 @@
 {
-  "updated": "2026-12-08",
-  "source": "Google Sheet 'Honeymoon 2027 – Itinerary & Budget', 7 Dec 2026",
+  "updated": "2026-12-22",
+  "source": "Google Sheet 'Honeymoon 2027 – Itinerary & Budget', last edited 7 Dec 2026, compared 22 Dec",
   "travellers": ["Nauman", "Noor"],
-  "arrival": { "date": "2027-01-27", "time": "15:00", "airport": "Rome Fiumicino" },
-  "departure": { "date": "2027-02-12", "time": "11:00", "airport": "Paris, Orly or CDG (to confirm)" },
+  "arrival": { "time": "15:00", "airport": "Rome Fiumicino" },
   "rates_pkr": { "EUR": 300, "CHF": 315 },
 
   "jummah": ["2027-01-29", "2027-02-05"],
@@ -161,14 +160,14 @@
   "transfers": [
     {
       "date": "2027-01-27", "time": "15:00", "from": "home", "to": "rome", "mode": "flight",
-      "title": "Flight to Rome",
+      "title": "Flight to Rome", "booking": "flight-rome",
       "legs": [{ "dep": "", "from": "Home", "arr": "15:00", "to": "Rome Fiumicino" }],
       "status": "booked",
       "note": "Taxi to the hotel: fixed €55 into central Rome, door to door. Easier than the Leonardo Express plus a taxi from Termini."
     },
     {
       "date": "2027-01-30", "time": "07:35", "from": "rome", "to": "florence", "mode": "train",
-      "title": "Frecciarossa 9406",
+      "title": "Frecciarossa 9406", "booking": "train-rome-florence",
       "legs": [{ "dep": "07:35", "from": "Roma Termini", "arr": "09:11", "to": "Firenze S.M. Novella", "train": "Frecciarossa 9406" }],
       "status": "to_book", "book_on": "trenitalia.com or italotreno.it",
       "alt": "Italo 9912, 07:40 → 09:17",
@@ -176,7 +175,7 @@
     },
     {
       "date": "2027-01-30", "time": "18:20", "from": "florence", "to": "venice", "mode": "train",
-      "title": "Frecciarossa 9428",
+      "title": "Frecciarossa 9428", "booking": "train-florence-venice",
       "legs": [{ "dep": "18:20", "from": "Firenze S.M. Novella", "arr": "20:34", "to": "Venezia Santa Lucia", "train": "Frecciarossa 9428" }],
       "status": "to_book", "book_on": "trenitalia.com or italotreno.it",
       "alt": "Italo 8922, 19:39 → 21:55 (then tell the hotel and take a water taxi)",
@@ -184,7 +183,7 @@
     },
     {
       "date": "2027-02-01", "time": "10:48", "from": "venice", "to": "milan", "mode": "train",
-      "title": "Frecciarossa 9724",
+      "title": "Frecciarossa 9724", "booking": "train-venice-milan",
       "legs": [{ "dep": "10:48", "from": "Venezia Santa Lucia", "arr": "13:15", "to": "Milano Centrale", "train": "Frecciarossa 9724" }],
       "status": "to_book", "book_on": "trenitalia.com or italotreno.it",
       "alt": "Italo 8978, 10:57 → 13:25",
@@ -192,7 +191,7 @@
     },
     {
       "date": "2027-02-02", "time": "08:09", "from": "milan", "to": "grindelwald", "mode": "train",
-      "title": "EC 40 via the Simplon",
+      "title": "EC 40 via the Simplon", "booking": "train-milan-grindelwald",
       "legs": [
         { "dep": "08:09", "from": "Milano Centrale", "arr": "10:14", "to": "Brig", "train": "EC 40" },
         { "dep": "10:45", "from": "Brig", "arr": "11:21", "to": "Spiez", "train": "IC 8" },
@@ -219,7 +218,7 @@
     },
     {
       "date": "2027-02-07", "time": "08:32", "from": "zurich", "to": "paris", "mode": "train",
-      "title": "Via Geneva",
+      "title": "Via Geneva", "booking": "train-zurich-paris",
       "legs": [
         { "dep": "08:32", "from": "Zürich HB", "arr": "11:25", "to": "Genève", "train": "IC 1" },
         { "dep": "12:27", "from": "Genève", "arr": "15:42", "to": "Paris Gare de Lyon", "train": "TGV" }
@@ -230,7 +229,7 @@
     },
     {
       "date": "2027-02-12", "time": "11:00", "from": "paris", "to": "home", "mode": "flight",
-      "title": "Flight home",
+      "title": "Flight home", "booking": "flight-home",
       "legs": [{ "dep": "11:00", "from": "Paris (Orly or CDG, to confirm)", "arr": "", "to": "Home" }],
       "status": "booked",
       "note": "Taxi: leave 06:45–07:00 for CDG, or 07:30 for Orly. Validate the VAT refund forms at a PABLO kiosk before check-in."
@@ -360,37 +359,37 @@
   },
 
   "bookings": [
-    { "date": "2027-01-27", "what": "Flight to Rome", "detail": "Lands 15:00", "status": "booked" },
+    { "date": "2027-01-27", "id": "flight-rome", "what": "Flight to Rome", "detail": "Lands 15:00", "status": "booked" },
     { "date": "2027-01-27", "what": "Rome hotel, 3 nights", "status": "booked" },
-    { "date": "2027-01-28", "what": "Colosseum, Forum and Palatine", "detail": "Timed entry", "status": "to_book", "book_on": "coopculture.it" },
-    { "date": "2027-01-28", "what": "Pasta class in Trastevere", "detail": "Evening", "status": "to_book" },
-    { "date": "2027-01-29", "what": "Vatican Museums", "detail": "First entry", "status": "to_book", "book_on": "museivaticani.va" },
-    { "date": "2027-01-29", "what": "TramJazz dinner", "detail": "Evening", "status": "to_book", "book_on": "tramjazz.com" },
-    { "date": "2027-01-30", "what": "Train Rome → Florence", "detail": "Frecciarossa 9406, 07:35", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
-    { "date": "2027-01-30", "what": "Train Florence → Venice", "detail": "Frecciarossa 9428, 18:20", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
+    { "date": "2027-01-28", "id": "colosseum", "what": "Colosseum, Forum and Palatine", "detail": "Timed entry", "status": "to_book", "opens": "2026-12-29", "book_on": "ticketing.colosseo.it" },
+    { "date": "2027-01-28", "id": "pasta-class", "what": "Pasta class in Trastevere", "detail": "Evening", "status": "to_book" },
+    { "date": "2027-01-29", "id": "vatican", "what": "Vatican Museums", "detail": "First entry", "status": "to_book", "book_on": "www.museivaticani.va" },
+    { "date": "2027-01-29", "id": "tramjazz", "what": "TramJazz dinner", "detail": "Evening", "status": "to_book", "book_on": "tramjazz.com" },
+    { "date": "2027-01-30", "id": "train-rome-florence", "what": "Train Rome → Florence", "detail": "Frecciarossa 9406, 07:35", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
+    { "date": "2027-01-30", "id": "train-florence-venice", "what": "Train Florence → Venice", "detail": "Frecciarossa 9428, 18:20", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
     { "date": "2027-01-30", "what": "Venice hotel, 2 nights", "status": "booked" },
-    { "date": "2027-01-31", "what": "Mask-painting workshop", "detail": "Morning", "status": "to_book" },
+    { "date": "2027-01-31", "id": "mask-workshop", "what": "Mask-painting workshop", "detail": "Morning", "status": "to_book" },
     { "date": "2027-01-31", "what": "Private gondola", "detail": "Dusk", "status": "on_the_day" },
-    { "date": "2027-02-01", "what": "Train Venice → Milan", "detail": "Frecciarossa 9724, 10:48", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
+    { "date": "2027-02-01", "id": "train-venice-milan", "what": "Train Venice → Milan", "detail": "Frecciarossa 9724, 10:48", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
     { "date": "2027-02-01", "what": "Milan hotel, 1 night", "status": "booked" },
     { "date": "2027-02-01", "what": "Swiss Half Fare Card × 2", "detail": "Valid 1–28 Feb. Show it with your passport", "status": "booked" },
-    { "date": "2027-02-02", "what": "Train Milan → Grindelwald", "detail": "EC 40, 08:09", "status": "booked" },
+    { "date": "2027-02-02", "id": "train-milan-grindelwald", "what": "Train Milan → Grindelwald", "detail": "EC 40, 08:09", "status": "booked" },
     { "date": "2027-02-02", "what": "Grindelwald hotel, 3 nights", "status": "booked" },
-    { "date": "2027-02-03", "what": "Jungfraujoch seats", "detail": "Move to the clearest day", "status": "to_book", "book_on": "jungfrau.ch" },
+    { "date": "2027-02-03", "id": "jungfraujoch", "what": "Jungfraujoch seats", "detail": "Move to the clearest day", "status": "to_book", "book_on": "jungfrau.ch" },
     { "date": "2027-02-04", "what": "Grindelwald First", "detail": "Cliff Walk, First Flyer", "status": "no_booking" },
-    { "date": "2027-02-05", "what": "Tandem paragliding", "detail": "Pickup 10:15–10:30. Book with free date change", "status": "to_book", "book_on": "paragliding-interlaken.ch" },
+    { "date": "2027-02-05", "id": "paragliding", "what": "Tandem paragliding", "detail": "Pickup 10:15–10:30. Book with free date change", "status": "to_book", "book_on": "paragliding-interlaken.ch" },
     { "date": "2027-02-05", "what": "Trains to Interlaken and Zurich", "detail": "SBB app on the day, with Half Fare", "status": "on_the_day" },
     { "date": "2027-02-05", "what": "Zurich hotel, 2 nights", "status": "booked" },
-    { "date": "2027-02-06", "what": "Hürlimannbad thermal baths", "status": "to_book" },
-    { "date": "2027-02-07", "what": "Train Zurich → Paris via Geneva", "detail": "08:32 → 15:42", "status": "to_book", "book_on": "sbb.ch or tgv-lyria.com" },
-    { "date": "2027-02-07", "what": "Seine cruise", "detail": "Evening", "status": "to_book" },
+    { "date": "2027-02-06", "id": "hurlimannbad", "what": "Hürlimannbad thermal baths", "status": "to_book" },
+    { "date": "2027-02-07", "id": "train-zurich-paris", "what": "Train Zurich → Paris via Geneva", "detail": "08:32 → 15:42", "status": "to_book", "book_on": "sbb.ch or tgv-lyria.com" },
+    { "date": "2027-02-07", "id": "seine-cruise", "what": "Seine cruise", "detail": "Evening", "status": "to_book" },
     { "date": "2027-02-07", "what": "Paris hotel, 5 nights", "status": "booked" },
-    { "date": "2027-02-08", "what": "Disneyland Paris, 2 parks", "detail": "Dated ticket, cheaper online", "status": "to_book", "book_on": "disneylandparis.com" },
-    { "date": "2027-02-10", "what": "Louvre", "detail": "Timed entry 09:00, non-refundable", "status": "to_book", "book_on": "ticket.louvre.fr" },
-    { "date": "2027-02-10", "what": "2CV tour", "detail": "Around 15:00", "status": "to_book" },
-    { "date": "2027-02-11", "what": "Versailles Passport", "detail": "Palace 09:00, Trianon from 12:00, non-refundable", "status": "to_book", "book_on": "chateauversailles.fr" },
+    { "date": "2027-02-08", "id": "disneyland", "what": "Disneyland Paris, 2 parks", "detail": "Dated ticket, cheaper online", "status": "to_book", "book_on": "disneylandparis.com" },
+    { "date": "2027-02-10", "id": "louvre", "what": "Louvre", "detail": "Timed entry 09:00, non-refundable", "status": "to_book", "book_on": "ticket.louvre.fr" },
+    { "date": "2027-02-10", "id": "2cv-tour", "what": "2CV tour", "detail": "Around 15:00", "status": "to_book" },
+    { "date": "2027-02-11", "id": "versailles", "what": "Versailles Passport", "detail": "Palace 09:00, Trianon from 12:00, non-refundable", "status": "to_book", "book_on": "chateauversailles.fr" },
     { "date": "2027-02-11", "what": "Eiffel Tower summit", "detail": "18:30. E-tickets are in Nauman's email", "status": "paid" },
-    { "date": "2027-02-12", "what": "Flight home", "detail": "11:00", "status": "booked" }
+    { "date": "2027-02-12", "id": "flight-home", "what": "Flight home", "detail": "11:00", "status": "booked" }
   ],
 
   "todo": [
