@@ -1,7 +1,8 @@
 # Checks the trip data after you hand-edit it. Run from the app folder:
 #   powershell -ExecutionPolicy Bypass -File tools\validate.ps1
 # It reports broken JSON, duplicate ids, places outside their city's radius,
-# unknown categories or halal statuses, and transfers that point at unknown stops.
+# unknown categories or halal statuses, transfers that point at unknown stops, trains and hotels whose
+# details disagree between the lists, and app files missing from the offline list in sw.js.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $problems = New-Object System.Collections.Generic.List[string]
@@ -73,6 +74,32 @@ if ($itin) {
     }
   }
   foreach ($d in $itin.days.PSObject.Properties.Name) { if ($d -lt $first -or $d -gt $last) { Add-Problem "days: $d is outside the trip" } }
+  # The same train is in 'transfers', 'bookings' and 'days'; the same hotel in 'stops' and 'bookings'. They must agree.
+  $byId = @{}
+  foreach ($b in $itin.bookings) {
+    if ($b.id) { if ($byId.ContainsKey($b.id)) { Add-Problem "duplicate booking id $($b.id)" } else { $byId[$b.id] = $b } }
+    elseif ($b.status -eq 'to_book') { Add-Problem "booking '$($b.what)' needs an 'id', or its tick is lost when you reword it" }
+    if ($b.opens -and $b.opens -notmatch '^\d{4}-\d\d-\d\d$') { Add-Problem "booking '$($b.what)': opens '$($b.opens)' should look like 2026-12-29" }
+  }
+  foreach ($t in $itin.transfers) {
+    $label = "transfer $($t.date) $($t.from)->$($t.to)"
+    if ($t.time -and -not @($itin.days.($t.date) | Where-Object { $_.StartsWith($t.time) }).Count) { Add-Problem "${label}: the plan for that day has no line starting $($t.time)" }
+    if ($t.legs -and $t.mode -ne 'flight' -and $t.legs[0].dep -ne $t.time) { Add-Problem "${label}: time $($t.time) is not the first leg's departure $($t.legs[0].dep)" }
+    if (-not $t.booking) { if ($t.status -eq 'to_book') { Add-Problem "${label}: needs 'booking', the id of its line in bookings" }; continue }
+    $b = $byId[$t.booking]
+    if (-not $b) { Add-Problem "${label}: no booking has the id '$($t.booking)'"; continue }
+    if ($b.date -ne $t.date) { Add-Problem "${label}: its booking is dated $($b.date)" }
+    if ($b.status -ne $t.status) { Add-Problem "${label}: status '$($t.status)', but its booking says '$($b.status)'" }
+    if ($t.time -and -not "$($b.detail)".Contains($t.time)) { Add-Problem "${label}: leaves $($t.time), but its booking says '$($b.detail)'" }
+  }
+  foreach ($s in $itin.stops) {
+    if (-not $s.hotel -or $s.hotel.status -eq 'day_stop') { continue }
+    $n = ([datetime]$s.end - [datetime]$s.start).Days
+    $b = $itin.bookings | Where-Object { $_.what -like "$($s.city) hotel,*" } | Select-Object -First 1
+    if (-not $b) { Add-Problem "stop $($s.id): bookings has no line '$($s.city) hotel, ...'" }
+    elseif ($b.what -notmatch "\b$n night" -or $b.date -ne $s.start -or $b.status -ne $s.hotel.status) { Add-Problem "stop $($s.id): $n nights from $($s.start), $($s.hotel.status); bookings says '$($b.what)', $($b.date), $($b.status)" }
+    if ($s.hotel.nights -and $s.hotel.nights -notmatch "\b$n night") { Add-Problem "stop $($s.id): $n nights by date, but the hotel says '$($s.hotel.nights)'" }
+  }
   foreach ($b in $itin.bookings) { if ($b.status -and $TRANSFER_STATUS -notcontains $b.status) { Add-Problem "booking '$($b.what)': status '$($b.status)' is not one of $($TRANSFER_STATUS -join ', ')" } }
   "Checked $($itin.stops.Count) stops, $count places, $(@($itin.transfers).Count) transfers."
 }
@@ -100,6 +127,17 @@ if ($help) {
   }
   "Checked help.json: $(@($help.emergency.countries.PSObject.Properties).Count) countries, $(@($help.emergency.embassies.PSObject.Properties).Count) embassies, $nPhrases phrases."
 }
+
+# sw.js: phones only keep the files in SHELL_FILES. One missing breaks offline use; one that doesn't exist blocks updates.
+$listed = @([regex]::Matches(([regex]::Match([IO.File]::ReadAllText((Join-Path $root 'sw.js')), '(?s)SHELL_FILES = \[(.*?)\]').Groups[1].Value), "'\./([^']+)'") | ForEach-Object { $_.Groups[1].Value })
+foreach ($f in $listed) { if (-not (Test-Path (Join-Path $root $f) -PathType Leaf)) { Add-Problem "sw.js lists $f, which doesn't exist: phones would refuse the update" } }
+foreach ($d in 'js', 'css', 'vendor') {
+  foreach ($file in Get-ChildItem (Join-Path $root $d) -Recurse -File -Include *.js, *.css) {
+    $rel = $file.FullName.Substring($root.Length + 1) -replace '\\', '/'
+    if ($listed -notcontains $rel) { Add-Problem "$rel is not in SHELL_FILES in sw.js: it won't work offline" }
+  }
+}
+"Checked sw.js: $($listed.Count) files kept offline."
 
 if ($problems.Count) {
   "Found $($problems.Count) problem(s):"
