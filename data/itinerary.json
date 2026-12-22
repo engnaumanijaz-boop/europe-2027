@@ -369,6 +369,7 @@
     { "date": "2027-01-30", "id": "train-florence-venice", "what": "Train Florence → Venice", "detail": "Frecciarossa 9428, 18:20", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
     { "date": "2027-01-30", "what": "Venice hotel, 2 nights", "status": "booked" },
     { "date": "2027-01-31", "id": "mask-workshop", "what": "Mask-painting workshop", "detail": "Morning", "status": "to_book" },
+    { "date": "2027-01-31", "id": "doges-palace", "what": "Doge's Palace", "detail": "€30 each online if you buy by 1 Jan, €35 after that", "status": "to_book", "book_on": "muve.vivaticket.it" },
     { "date": "2027-01-31", "what": "Private gondola", "detail": "Dusk", "status": "on_the_day" },
     { "date": "2027-02-01", "id": "train-venice-milan", "what": "Train Venice → Milan", "detail": "Frecciarossa 9724, 10:48", "status": "to_book", "book_on": "trenitalia.com or italotreno.it" },
     { "date": "2027-02-01", "what": "Milan hotel, 1 night", "status": "booked" },
