@@ -1,14 +1,13 @@
-// Trip: the whole journey in one place: route, emergency numbers, money, what's still to book, every ticket, hotels.
-import { esc, label, statusTag, ticket, linkDomains, shortDate, dateRange, routeLine, gmapsDirections, gmapsSearch, telHref, segmented, todoList } from '../ui.js';
-import { bindTodos } from './today.js';
-import { fmtDate, nextTransfer } from '../trip.js';
-import { saveSettings, go } from '../app.js';
+// Trip: the whole journey in one place: emergency numbers, route, money, what's still to book, every ticket, hotels.
+import { state, app, saveSettings, rateOf, toBook, todoKey, bookKey, transferStatus } from '../state.js';
+import { esc, label, statusTag, ticket, linkDomains, shortDate, dateRange, routeLine, gmapsDirections, gmapsSearch, telHref, segmented, tickList, todoRows } from '../ui.js';
+import { fmtDate, nextTransfer, travellers } from '../trip.js';
 
-const pax = itin => (itin.travellers || []).join(' & ');
 const CURRENCY = { EUR: 'Euro', CHF: 'Swiss franc' };
 // Converter state for this session only: the currency you picked and the amount you typed.
-let conv = { cur: null, amount: 20 };
+const conv = { cur: null, amount: 20 };
 
+// ---------- emergency ----------
 /** Numbers as big tappable links, each with what it's for. */
 const callRows = list => `<ul class="calls">${list.map(n => `<li><a href="${telHref(n.number)}">${esc(n.number)}</a><span>${esc(n.what)}</span></li>`).join('')}</ul>`;
 const sourceLink = (url, checked, what = 'Source') => url ? `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">${esc(what)}, checked ${esc(shortDate(checked))}</a>` : '';
@@ -24,139 +23,155 @@ function embassyBlock(e) {
   </div>`;
 }
 
-function countryBlock(em, code) {
+function countryFold(em, code) {
   const c = em.countries[code];
-  if (!c) return '';
-  return `${callRows(c.numbers)}
+  return `<details class="fold" data-k="sos-${esc(code)}">
+    <summary><span class="f-date">${esc(c.name)}</span><span class="f-route">Emergency numbers and the Pakistan embassy</span></summary>
+    ${callRows(c.numbers)}
     ${c.notes?.length ? `<ul class="notes">${c.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     <p class="links">${sourceLink(c.source, c.checked)}${c.numbers.filter(n => n.source).map(n => sourceLink(n.source, c.checked, `${n.number}: source`)).join('')}</p>
-    ${em.embassies?.[code] ? embassyBlock(em.embassies[code]) : ''}`;
+    ${em.embassies?.[code] ? embassyBlock(em.embassies[code]) : ''}
+  </details>`;
 }
 
-/** 112 first, then this country's numbers and embassy; the other countries folded underneath. */
-function emergencyBlock(state) {
-  const em = state.help?.emergency;
+/** 112 first, then each country's numbers and embassy folded away, starting with the one you're in. */
+function emergencyBlock() {
+  const em = state.help?.emergency, here = state.ctx.stop.country;
   if (!em?.countries) return '';
-  const here = em.countries[state.ctx.stop.country] ? state.ctx.stop.country : Object.keys(em.countries)[0];
-  const others = Object.keys(em.countries).filter(k => k !== here);
+  const codes = Object.keys(em.countries).sort((a, b) => (b === here) - (a === here));
   return `<section class="block emergency">
-    ${label('Emergency', esc(em.countries[here].name))}
+    ${label('Emergency')}
     <a class="btn primary wide sos" href="${telHref(em.all.number)}">Call ${esc(em.all.number)}</a>
     <p class="hint">${esc(em.all.note)}</p>
-    ${countryBlock(em, here)}
-    ${others.length ? `<details class="fold">
-      <summary><span class="f-date">Also on this trip</span><span class="f-route">${others.map(k => esc(em.countries[k].name)).join(' and ')}</span></summary>
-      ${others.map(k => `<h3 class="country">${esc(em.countries[k].name)}</h3>${countryBlock(em, k)}`).join('')}
-    </details>` : ''}
+    ${codes.map(k => countryFold(em, k)).join('')}
   </section>`;
 }
 
-const pkr = (amount, rate) => `PKR ${Math.round(amount * rate).toLocaleString('en-US')}`;
+// ---------- money ----------
+const pkr = () => `PKR ${Math.round((conv.amount || 0) * rateOf(conv.cur)).toLocaleString('en-US')}`;
+const currencies = () => Object.keys(state.itin.rates_pkr || {}).filter(k => state.itin.rates_pkr[k] > 0);
+const rateLine = () => currencies().map(k => `1 ${k} = PKR ${rateOf(k)}`).join(' · ');
+const rateFrom = () => currencies().some(k => state.settings.rates[k]) ? 'Your own rate, saved on this phone' : 'From your budget sheet. Tap to type a newer rate';
 
-function moneyBlock(state) {
-  const rates = state.itin.rates_pkr || {};
-  const codes = Object.keys(rates).filter(k => rates[k] > 0);
+function moneyBlock() {
+  const codes = currencies();
   if (!codes.length) return '';
-  if (!codes.includes(conv.cur)) conv.cur = state.ctx.stop.country === 'CH' && rates.CHF ? 'CHF' : codes[0];
+  if (!codes.includes(conv.cur)) conv.cur = state.ctx.stop.country === 'CH' && codes.includes('CHF') ? 'CHF' : codes[0];
   return `<section class="block money">
     ${label('Money', 'in Pakistani rupees')}
     <div class="conv">
       ${segmented(codes.map(k => [k, CURRENCY[k] || k]), conv.cur, 'cur', 'Currency')}
       <label class="field"><span id="convLabel">Amount in ${esc(conv.cur)}</span>
         <input id="convAmt" type="number" inputmode="decimal" min="0" step="any" value="${esc(conv.amount)}"></label>
-      <p class="conv-out" aria-live="polite"><b id="convOut">${pkr(conv.amount || 0, rates[conv.cur])}</b></p>
+      <p class="conv-out" aria-live="polite"><b id="convOut">${pkr()}</b></p>
     </div>
-    <p class="hint">${codes.map(k => `1 ${esc(k)} = PKR ${esc(rates[k])}`).join(' · ')}, the rates in your budget sheet. Card and cash rates will be a little different. To change them, edit rates_pkr in data/itinerary.json.</p>
+    <details class="fold rates" data-k="rates"><summary><span class="f-date">Rates</span><span class="f-route" id="rateLine">${esc(rateLine())}</span><span class="f-time" id="rateFrom">${esc(rateFrom())}</span></summary>
+      <div class="two">${codes.map(k => `<label class="field"><span>1 ${esc(k)} in PKR</span><input data-rate="${esc(k)}" type="number" inputmode="decimal" min="0" step="any" value="${esc(state.settings.rates[k] || '')}" placeholder="${esc(state.itin.rates_pkr[k])}"></label>`).join('')}</div>
+      <p class="hint">Leave a box empty to use the sheet's rate. The food budget on Today uses these rates too. Card and cash rates will be a little different.</p>
+    </details>
   </section>`;
 }
 
-function bookingRows(list) {
-  if (!list.length) return '<p class="empty">Nothing here.</p>';
-  return `<ol class="timetable bookings">${list.map(b => `<li><time>${esc(shortDate(b.date))}</time>
-    <span>${esc(b.what)}${b.detail ? `<small>${esc(b.detail)}</small>` : ''}${b.book_on ? `<small>${b.status === 'to_book' ? 'Book on ' : ''}${linkDomains(b.book_on)}</small>` : ''}</span>
+/** The converter updates in place, so the keyboard stays open while you type. */
+function bindMoney(root) {
+  const $ = id => root.querySelector(id), input = $('#convAmt');
+  if (!input) return;
+  const num = el => { const v = parseFloat(String(el.value).replace(',', '.')); return Number.isFinite(v) && v > 0 ? v : 0; };
+  input.oninput = () => { conv.amount = num(input); $('#convOut').textContent = pkr(); };
+  root.querySelectorAll('[data-cur]').forEach(b => b.onclick = () => {
+    conv.cur = b.dataset.cur;
+    root.querySelectorAll('[data-cur]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('#convLabel').textContent = `Amount in ${conv.cur}`;
+    $('#convOut').textContent = pkr();
+  });
+  root.querySelectorAll('[data-rate]').forEach(el => el.oninput = () => {
+    saveSettings({ rates: { ...state.settings.rates, [el.dataset.rate]: num(el) } }); // 0 means "use the sheet's rate"
+    $('#convOut').textContent = pkr(); $('#rateLine').textContent = rateLine(); $('#rateFrom').textContent = rateFrom();
+  });
+}
+
+// ---------- bookings, tickets, hotels ----------
+function todoBlock() {
+  const rows = todoRows(state.itin, state.ctx.date, todoKey), open = rows.filter(r => !state.done.has(r.key)).length;
+  return rows.length ? label('Before you fly', open ? `${open} to do` : 'all done') + tickList(rows, state.done, { name: 'todo' }) : '';
+}
+
+/** Still to book, soonest first. Ticking one here also marks its train as booked. */
+function toBookBlock() {
+  const { ctx, done } = state;
+  const rows = toBook().map(b => ({
+    key: bookKey(b), what: b.what, when: shortDate(b.date), cls: b.date < ctx.date ? 'late' : '',
+    notes: [
+      b.detail && esc(b.detail),
+      b.opens && (b.opens > ctx.date ? `<b>On sale from ${esc(shortDate(b.opens))}</b>` : '<b>Should be on sale now</b>'),
+      b.book_on && `Book on ${linkDomains(b.book_on)}`,
+    ],
+  }));
+  const left = rows.filter(r => !done.has(r.key)).length;
+  return label('Still to book', String(left)) + tickList(rows, done, { name: 'book', doneLabel: 'Booked by you', none: 'Everything is booked.' });
+}
+
+const settledRows = list => `<ol class="timetable bookings">${list.map(b => `<li><time>${esc(shortDate(b.date))}</time>
+    <span>${esc(b.what)}${b.detail ? `<small>${esc(b.detail)}</small>` : ''}${b.book_on ? `<small>${linkDomains(b.book_on)}</small>` : ''}</span>
     ${statusTag(b.status)}</li>`).join('')}</ol>`;
-}
 
-function todoBlock(state) {
-  const todos = todoList(state.itin, state.ctx.date, state.done);
-  return label('Before you fly', todos.open ? `${todos.open} to do` : 'all done') + todos.html;
-}
-
-function ticketFolds(state) {
+function ticketFolds() {
   const { itin, ctx } = state;
   const next = nextTransfer(itin, ctx.date, ctx.hours);
-  return itin.transfers.map(t => {
-    const legs = t.legs || [];
-    const first = legs[0], last = legs[legs.length - 1];
-    const times = [first?.dep, last?.arr].filter(Boolean).join('–');
-    return `<details class="fold${t.date < ctx.date ? ' past' : ''}"${t === next ? ' open' : ''}>
-      <summary><span class="f-date">${esc(fmtDate(t.date, { weekday: 'short', day: 'numeric', month: 'short' }))}</span>
+  return itin.transfers.map((t, i) => {
+    const first = t.legs?.[0], last = t.legs?.[t.legs.length - 1], status = transferStatus(t);
+    return `<details class="fold${t.date < ctx.date ? ' past' : ''}" data-k="ticket-${i}"${t === next ? ' open' : ''}>
+      <summary><span class="f-date">${esc(fmtDate(t.date))}</span>
         <span class="f-route">${esc(first?.from || t.from)} → ${esc(last?.to || t.to)}</span>
-        <span class="f-time">${esc(times)}</span>${statusTag(t.status)}</summary>
-      ${ticket(t, { date: ctx.date, hours: ctx.hours, pax: pax(itin) })}
+        <span class="f-time">${esc([first?.dep, last?.arr].filter(Boolean).join('–'))}</span>${statusTag(status)}</summary>
+      ${ticket(t, { date: ctx.date, hours: ctx.hours, pax: travellers(itin), status })}
     </details>`;
   }).join('');
 }
 
-function hotelRows(itin) {
-  return itin.stops.filter(s => s.hotel && s.hotel.status !== 'day_stop').map(s => {
-    const h = s.hotel;
-    return `<article class="place">
-      <div class="place-head"><div class="place-title"><h3>${esc(h.name)}</h3>
-        <p class="meta">${esc(s.local || s.city)}${h.nights ? ' · ' + esc(h.nights) : ''}</p></div>${statusTag(h.status)}</div>
-      ${h.address ? `<p class="reason">${esc(h.address)}</p>` : ''}
-      <p class="links">
-        ${h.lat || h.maps_query ? `<a href="${gmapsDirections(h)}" target="_blank" rel="noopener">Directions</a>` : ''}
-        ${h.phone ? `<a href="${telHref(h.phone)}">Call ${esc(h.phone)}</a>` : ''}
-      </p>
-    </article>`;
-  }).join('');
-}
+const hotelRows = itin => itin.stops.filter(s => s.hotel && s.hotel.status !== 'day_stop').map(s => {
+  const h = s.hotel;
+  return `<article class="place">
+    <div class="place-head"><div class="place-title"><h3>${esc(h.name)}</h3>
+      <p class="meta">${esc(s.local || s.city)}${h.nights ? ' · ' + esc(h.nights) : ''}</p></div>${statusTag(h.status)}</div>
+    ${h.address ? `<p class="reason">${esc(h.address)}</p>` : ''}
+    <p class="links">
+      ${h.lat || h.maps_query ? `<a href="${gmapsDirections(h)}" target="_blank" rel="noopener">Directions</a>` : ''}
+      ${h.phone ? `<a href="${telHref(h.phone)}">Call ${esc(h.phone)}</a>` : ''}
+    </p>
+  </article>`;
+}).join('');
 
 export default {
-  render(state) {
+  render() {
     const { itin, ctx } = state;
     const first = itin.stops[0], last = itin.stops[itin.stops.length - 1];
-    const toBook = (itin.bookings || []).filter(b => b.status === 'to_book');
     const settled = (itin.bookings || []).filter(b => b.status !== 'to_book');
-    return `${label('Route', esc(dateRange(first.start, last.end)))}
+    return `<div class="cols"><div>
+      ${emergencyBlock()}
+      ${label('Route', esc(dateRange(first.start, last.end)))}
       ${routeLine(itin.stops, { here: ctx.phase === 'during' ? ctx.autoStop?.id : null, date: ctx.date })}
       <p class="hint">Tap a city to look at it. The sign at the top always shows which city you're seeing.</p>
-      ${emergencyBlock(state)}
-      ${moneyBlock(state)}
-      ${ctx.phase === 'before' && itin.todo?.length ? todoBlock(state) : ''}
-      ${label('Still to book', String(toBook.length))}${bookingRows(toBook)}
-      ${label('Trains and flights', String(itin.transfers.length))}<div class="folds">${ticketFolds(state)}</div>
+      ${moneyBlock()}
+      ${ctx.phase === 'before' ? todoBlock() : ''}
+      ${toBookBlock()}
+    </div><div>
+      ${label('Trains and flights', String(itin.transfers.length))}<div class="folds">${ticketFolds()}</div>
       ${label('Hotels')}<div class="list">${hotelRows(itin)}</div>
-      ${label('Booked, paid or on the day', String(settled.length))}${bookingRows(settled)}
-      <p class="hint">Copied from the trip sheet on ${esc(shortDate(itin.updated))}. To change anything here, edit data/itinerary.json.</p>`;
+      ${label('Booked, paid or on the day', String(settled.length))}${settledRows(settled)}
+      <p class="hint">Matches the trip sheet as of ${esc(shortDate(itin.updated))}.</p>
+    </div></div>`;
   },
 
-  bind(root, state) {
+  bind(root) {
     root.querySelectorAll('[data-preview]').forEach(b => b.onclick = () => {
       saveSettings({ override: b.dataset.preview });
-      go('today');
+      app.go('today');
     });
-    bindTodos(root);
-    // Converter: update in place, so the keyboard stays open while you type.
-    const rates = state.itin.rates_pkr || {};
-    const input = root.querySelector('#convAmt'), out = root.querySelector('#convOut');
-    if (!input) return;
-    const update = () => {
-      const v = parseFloat(String(input.value).replace(',', '.'));
-      conv.amount = Number.isFinite(v) && v >= 0 ? v : 0;
-      out.textContent = pkr(conv.amount, rates[conv.cur]);
-    };
-    input.oninput = update;
-    root.querySelectorAll('[data-cur]').forEach(b => b.onclick = () => {
-      conv.cur = b.dataset.cur;
-      root.querySelectorAll('[data-cur]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      root.querySelector('#convLabel').textContent = `Amount in ${conv.cur}`;
-      update();
-    });
+    bindMoney(root);
   },
-  // Don't rebuild every minute: it would close open folds and drop the converter's keyboard.
-  // Changes of city, date or en-route state still rebuild the page (see refresh in app.js).
-  onTick() { return true; },
-  onPos() { return true; },
+  // Don't redraw every minute: it would drop the converter's keyboard.
+  // A new city or day, or a train leaving or arriving, still redraws the page (see refresh in app.js).
+  onTick: () => true,
+  onPos: () => true,
 };
