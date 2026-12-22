@@ -37,7 +37,7 @@ function sunPosition(jd) {
 }
 
 /** UTC offset in hours of an IANA timezone on a given calendar date (noon). */
-export function tzOffset(tz, y, m, d) {
+function tzOffset(tz, y, m, d) {
   const t = Date.UTC(y, m - 1, d, 12);
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
     timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
@@ -102,30 +102,33 @@ export function prayerTimes(dateStr, pos, tz, { method = 'Karachi', asr = 'Hanaf
 }
 
 /**
- * Local hours when the sun is at `alt` degrees above the horizon (negative = below), morning and evening.
+ * Local hours when the sun sinks to `alt` degrees above the horizon (negative = below) in the evening.
  * Same solar model as prayerTimes. NaN if the sun never gets that high or low that day.
  */
-export function sunAt(dateStr, pos, tz, alt) {
+function sunAt(dateStr, pos, tz, alt) {
   const [y, m, d] = dateStr.split('-').map(Number);
   const jDate = julian(y, m, d) - pos.lng / (15 * 24);
-  const at = (h, ccw) => {
+  let h = 17;
+  for (let i = 0; i < 2; i++) {
     const { decl, eqt } = sunPosition(jDate + h / 24);
-    const T = acos((sin(alt) - sin(decl) * sin(pos.lat)) / (cos(decl) * cos(pos.lat))) / 15;
-    return fixH(12 - eqt) + (ccw ? -T : T);
-  };
-  let am = 7, pm = 17;
-  for (let i = 0; i < 2; i++) { am = at(am, true); pm = at(pm, false); }
-  const shift = tzOffset(tz, y, m, d) - pos.lng / 15;
-  return { morning: am + shift, evening: pm + shift };
+    h = fixH(12 - eqt) + acos((sin(alt) - sin(decl) * sin(pos.lat)) / (cos(decl) * cos(pos.lat))) / 15;
+  }
+  return h + tzOffset(tz, y, m, d) - pos.lng / 15;
 }
 
 /**
  * Sunset and the evening golden hour: sun from 6° above the horizon down to sunset
  * (the usual photographers' definition; the glow lasts a little past sunset).
  */
-export function sunTimes(dateStr, pos, tz) {
-  const golden = sunAt(dateStr, pos, tz, 6), set = sunAt(dateStr, pos, tz, -0.833);
-  return { sunrise: set.morning, goldenMorningEnd: golden.morning, goldenEveningStart: golden.evening, sunset: set.evening };
+export const sunTimes = (dateStr, pos, tz) => ({ golden: sunAt(dateStr, pos, tz, 6), sunset: sunAt(dateStr, pos, tz, -0.833) });
+
+/** The next prayer still to come today, or undefined after Isha. */
+export const nextPrayer = (times, hours) => NAMES.find(n => n !== 'sunrise' && times[n] > hours);
+
+/** "in 24 min" or "in 2 h 5 min". */
+export function inTime(hours) {
+  const min = Math.round(hours * 60);
+  return min < 60 ? `in ${min} min` : `in ${Math.floor(min / 60)} h ${min % 60} min`;
 }
 
 export function fmtHours(h) {

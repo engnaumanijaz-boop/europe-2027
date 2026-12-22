@@ -16,7 +16,7 @@ export function readSimulation() {
   return JSON.parse(localStorage.getItem('sim') || 'null');
 }
 
-export function localParts(date = new Date(), tz = TRIP_TZ) {
+function localParts(date = new Date(), tz = TRIP_TZ) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
     timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
   }).formatToParts(date).map(x => [x.type, x.value]));
@@ -32,7 +32,7 @@ export function now(sim) {
   return { date, hours };
 }
 
-export const addDays = (dateStr, n) => {
+const addDays = (dateStr, n) => {
   const d = new Date(dateStr + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 };
@@ -63,8 +63,7 @@ export function currentStop(itin, date, pos, overrideId, hours = 12) {
     if (best) return { stop: best.stop, reason: 'gps' };
   }
   const first = stops[0], last = stops[stops.length - 1];
-  if (date < first.start) return { stop: first, reason: 'date', phase: 'before' };
-  if (date > last.end) return { stop: last, reason: 'date', phase: 'after' };
+  if (date > last.end) return { stop: last, reason: 'date' };
   // Travel days: we move on after the day's transfer. If a transfer has a time ("17:30"), switch then;
   // otherwise assume the morning train for a normal move, and 17:00 for leaving a day stop (Florence).
   let stop = stops.find(s => s.start <= date && date <= s.end); // the stop we woke up in
@@ -75,9 +74,7 @@ export function currentStop(itin, date, pos, overrideId, hours = 12) {
     const at = t.time ? (+t.time.slice(0, 2) + +t.time.slice(3, 5) / 60) : (dayStop ? 17 : 0);
     if (next && hours >= at) stop = next;
   }
-  if (stop) return { stop, reason: 'date' };
-  const during = stops.find(s => s.start <= date && date <= s.end);
-  return { stop: during || first, reason: 'date' };
+  return { stop: stop || first, reason: 'date' }; // before the trip: the first stop
 }
 
 export function tripPhase(itin, date) {
@@ -91,7 +88,7 @@ export function tripPhase(itin, date) {
 export const toHours = s => (typeof s === 'string' && /^\d{1,2}:\d{2}$/.test(s)) ? +s.split(':')[0] + +s.split(':')[1] / 60 : null;
 
 /** When a journey is over: its last leg's arrival, or half an hour after it leaves. */
-export function transferEnd(t) {
+function transferEnd(t) {
   const legs = t.legs || [];
   const arr = toHours(legs[legs.length - 1]?.arr), dep = toHours(t.time);
   if (arr != null && (dep == null || arr >= dep)) return arr;
@@ -126,3 +123,15 @@ export function legNow(t, hours) {
 export const tonightStop = (itin, date) => itin.stops.find(s => s.start <= date && date < s.end) || null;
 
 export const stopById = (itin, id) => itin.stops.find(s => s.id === id);
+
+/** Every date of the trip, first to last. */
+export function tripDays(itin) {
+  const first = itin.stops[0].start, n = daysBetween(first, itin.stops[itin.stops.length - 1].end);
+  return Array.from({ length: n + 1 }, (_, i) => addDays(first, i));
+}
+
+export const isJummah = (itin, date) => (itin.jummah || []).includes(date);
+/** The day's note about Friday prayer, unless you're looking at a city we won't be in that day. */
+export const jummahNote = (itin, { date, reason, stop: s }) =>
+  reason === 'manual' && (date < s.start || date > s.end) ? '' : itin.jummah_notes?.[date] || '';
+export const travellers = itin => (itin.travellers || []).join(' & ');

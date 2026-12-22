@@ -9,8 +9,8 @@ export function distanceKm(a, b) {
 }
 
 // Straight-line distance x 1.3 for street detours, at 4.8 km/h.
-export const WALK_FACTOR = 1.3, WALK_KMH = 4.8;
-export function walkMinutes(km) { return Math.round(km * WALK_FACTOR / WALK_KMH * 60); }
+const WALK_FACTOR = 1.3, WALK_KMH = 4.8;
+function walkMinutes(km) { return Math.round(km * WALK_FACTOR / WALK_KMH * 60); }
 export function kmForWalkMinutes(min) { return min / 60 * WALK_KMH / WALK_FACTOR; }
 
 export function fmtDistance(km) {
@@ -27,5 +27,5 @@ export function bearing(from, to) {
   return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
 }
 
-export const KAABA = { lat: 21.422487, lng: 39.826206 };
+const KAABA = { lat: 21.422487, lng: 39.826206 };
 export const qiblaBearing = pos => bearing(pos, KAABA);

@@ -1,6 +1,7 @@
-// Shared UI pieces: escaping, tags, place rows, tickets, sheets and toasts. Look and rules: DESIGN.md.
+// Shared UI pieces: escaping, tags, place rows, tickets, tick lists, sheets and toasts. Look and rules: DESIGN.md.
 import { distanceKm, fmtDistance } from './geo.js';
 import { fmtDate, toHours, legNow, daysBetween } from './trip.js';
+import { openLayer, dropLayer } from './back.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -16,7 +17,7 @@ export const HALAL_RANK = { fully_halal: 0, halal_options: 1, safe_backup: 2, un
 const HALAL_TONE = { fully_halal: 'ok', halal_options: 'ok', safe_backup: 'calm', unverified: 'quiet', ask: 'warn' };
 
 // Bookings, transfers and hotels share one set of statuses. The label carries the meaning.
-export const STATUS = {
+const STATUS = {
   booked: ['Booked', 'ok'], paid: ['Paid', 'ok'], to_book: ['To book', 'warn'], on_the_day: ['Buy on the day', 'calm'],
   no_booking: ['No booking needed', 'quiet'], day_stop: ['Day stop', 'calm'], placeholder: ['Not booked yet', 'warn'],
 };
@@ -47,35 +48,38 @@ export function routeLine(stops, { here = null, date = '', attr = 'preview', sel
   }).join('')}</ol>`;
 }
 
-export function tag(text, tone = '') { return `<span class="tag${tone ? ' t-' + tone : ''}">${esc(text)}</span>`; }
+const tag = (text, tone = '') => `<span class="tag${tone ? ' t-' + tone : ''}">${esc(text)}</span>`;
 export function statusTag(status) { const s = STATUS[status]; return s ? tag(s[0], s[1]) : ''; }
-export function halalTag(p) {
+function halalTag(p) {
   const s = p.halal?.status;
   if (!s || s === 'not_applicable') return '';
   return tag(HALAL[s] || s, HALAL_TONE[s]);
 }
 
-/** Where a to-do's tick is saved. Give an item an "id" in itinerary.json so the tick survives rewording. */
-export const todoKey = t => 'todo:' + (t.id || t.what);
+/**
+ * A list you can tick off (to-dos, bookings). Ticked rows fold away under `doneLabel`; tap again to bring one back.
+ * rows: [{ key, what, when, notes: [html], cls }]. The taps are handled in app.js.
+ */
+export function tickList(rows, done, { name, doneLabel = 'Done', none = 'All done.' }) {
+  const draw = on => rows.filter(r => done.has(r.key) === on).map(r => `<li class="${on ? 'done' : r.cls || ''}"><time>${esc(r.when || '')}</time>
+      <span>${esc(r.what)}${on ? '' : (r.notes || []).filter(Boolean).map(n => `<small>${n}</small>`).join('')}</span>
+      <button type="button" class="tick" data-check="${esc(r.key)}" aria-pressed="${on}" aria-label="${on ? 'Not done yet' : 'Done'}: ${esc(r.what)}"></button></li>`);
+  const open = draw(false), ticked = draw(true);
+  return (open.length ? `<ol class="timetable todos">${open.join('')}</ol>` : `<p class="empty">${esc(none)}</p>`) +
+    (ticked.length ? `<details class="fold todo-done" data-k="${name}-done"><summary><span class="f-date">${esc(doneLabel)}</span><span class="f-route">${ticked.length} ticked off</span><span class="f-time">Tap a tick to bring one back</span></summary>
+        <ol class="timetable todos">${ticked.join('')}</ol></details>` : '');
+}
 
-/** "Before you fly": open items with a tick; ticked items fold away under "Done" (tap again to undo). */
-export function todoList(itin, date, done) {
-  const all = [...(itin.todo || [])].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
-  const open = all.filter(t => !done.has(todoKey(t))), closed = all.filter(t => done.has(todoKey(t)));
-  const row = (t, isDone) => {
-    const late = !isDone && t.due && t.due < date;
-    const soon = !isDone && t.due && !late && daysBetween(date, t.due) <= 14;
-    const when = t.due ? (isDone ? shortDate(t.due) : late ? 'Overdue' : 'By ' + shortDate(t.due)) : '';
-    return `<li class="${[late && 'late', soon && 'soon', isDone && 'done'].filter(Boolean).join(' ')}"><time>${esc(when)}</time>
-      <span>${esc(t.what)}${t.note && !isDone ? `<small>${esc(t.note)}</small>` : ''}</span>
-      <button type="button" class="tick" data-todo="${esc(todoKey(t))}" aria-pressed="${isDone}" aria-label="${isDone ? 'Not done yet' : 'Done'}: ${esc(t.what)}"></button></li>`;
-  };
-  return {
-    open: open.length,
-    html: `${open.length ? `<ol class="timetable todos">${open.map(t => row(t, false)).join('')}</ol>` : '<p class="empty">All done.</p>'}
-      ${closed.length ? `<details class="fold todo-done"><summary><span class="f-date">Done</span><span class="f-route">${closed.length} ticked off</span><span class="f-time">Tap a tick to bring one back</span></summary>
-        <ol class="timetable todos">${closed.map(t => row(t, true)).join('')}</ol></details>` : ''}`,
-  };
+/** The to-dos as rows for tickList, soonest first. */
+export function todoRows(itin, date, keyOf) {
+  return [...(itin.todo || [])].sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999')).map(t => {
+    const late = t.due && t.due < date;
+    return {
+      key: keyOf(t), what: t.what, notes: [t.note && esc(t.note)],
+      when: !t.due ? '' : late ? 'Overdue' : 'By ' + shortDate(t.due),
+      cls: late ? 'late' : t.due && daysBetween(date, t.due) <= 14 ? 'soon' : '',
+    };
+  });
 }
 
 /** Section label: small capitals, with an optional note on the right (pass it escaped). */
@@ -95,23 +99,42 @@ export const linkDomains = text => esc(text).replace(/\b((?:[a-z0-9-]+\.)+(?:com
 
 export const gmapsSearch = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
   p.live ? `${p.lat},${p.lng}` : p.maps_query || [p.name, p.address].filter(Boolean).join(', '))}`;
-export const gmapsWalk = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking`;
+/** Google Maps search for a kind of place: around you if you're in this city, else around the stop's hotel or centre. */
+export const gmapsNear = (what, stop, you) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  you ? what : `${what} near ${stop.hotel?.address || stop.city}`)}`;
+const gmapsWalk = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking`;
 /** Hotel directions: by name when the pin is approximate (maps_query), else by coordinates. */
 export const gmapsDirections = h => `https://www.google.com/maps/dir/?api=1&destination=${h.maps_query ? encodeURIComponent(h.maps_query) : `${h.lat},${h.lng}`}`;
 export const telHref = phone => 'tel:' + String(phone).replace(/[^\d+]/g, '');
 
 /** A tappable segmented control. items: [[value, label]] */
-export function segmented(items, active, attr, aria = '') {
-  return `<div class="seg" role="group"${aria ? ` aria-label="${esc(aria)}"` : ''}>${items.map(([v, l]) =>
+export function segmented(items, active, attr, aria = '', cls = '') {
+  return `<div class="seg${cls ? ' ' + cls : ''}" role="group"${aria ? ` aria-label="${esc(aria)}"` : ''}>${items.map(([v, l]) =>
     `<button type="button" data-${attr}="${esc(v)}" aria-pressed="${String(v) === String(active)}">${esc(l)}</button>`).join('')}</div>`;
 }
 
-/** A curated place as a list row. opts: { pos, done:Set, tick } */
-export function placeRow(p, { pos, done, tick = false } = {}) {
+// Distances carry their coordinates, so they can be refreshed as you walk without redrawing the list.
+const distance = (from, p) => from?.you || from?.show ? `<span class="dist" data-lat="${p.lat}" data-lng="${p.lng}">${esc(fmtDistance(distanceKm(from, p)))}</span>` : '';
+
+/**
+ * Call when GPS moves, with the point a list was drawn from and the point now. Refreshes the distances in place.
+ * Returns false when the list is worth sorting again: GPS has just found (or lost) this city, or you've walked
+ * 250 m and are at the top of the page. Never while you're reading further down.
+ */
+export function followMe(drawn, now) {
+  if (!drawn || drawn.you !== now.you) return false;
+  if (!now.you) return true;
+  if (distanceKm(drawn, now) > 0.25 && window.scrollY < 200) return false;
+  document.querySelectorAll('.dist').forEach(el => { el.textContent = fmtDistance(distanceKm(now, { lat: +el.dataset.lat, lng: +el.dataset.lng })); });
+  return true;
+}
+
+/** A curated place as a list row. from: a point from measureFrom(); distances show when it's you. */
+export function placeRow(p, { from, done, tick = false } = {}) {
   const isDone = !!done?.has(p.id);
-  const meta = [CAT[p.category] || p.category, p.price, pos ? fmtDistance(distanceKm(pos, p)) : ''].filter(Boolean).map(esc).join(' · ');
+  const meta = [esc(CAT[p.category] || p.category), esc(p.price), distance(from, p)].filter(Boolean).join(' · ');
   const halal = halalTag(p);
-  return `<article class="place${isDone ? ' done' : ''}" data-id="${esc(p.id)}">
+  return `<article class="place${isDone ? ' done' : ''}">
     <div class="place-head">
       ${tick ? `<button type="button" class="tick" data-tick="${esc(p.id)}" aria-pressed="${isDone}" aria-label="Been here: ${esc(p.name)}"></button>` : ''}
       <div class="place-title">
@@ -130,10 +153,10 @@ export function placeRow(p, { pos, done, tick = false } = {}) {
   </article>`;
 }
 
-/** A live OpenStreetMap result as a list row. */
-export function liveRow(p, pos) {
+/** A live OpenStreetMap result as a list row, always with its distance. */
+export function liveRow(p, from) {
   const tier = p.tier === 'tagged' ? tag('Tagged halal on OSM', 'ok') : p.tier === 'ask' ? tag(HALAL.ask, 'warn') : '';
-  const meta = ['Live, OpenStreetMap', p.cuisine, pos ? fmtDistance(distanceKm(pos, p)) : ''].filter(Boolean).map(esc).join(' · ');
+  const meta = ['Live, OpenStreetMap', esc(p.cuisine), distance({ ...from, show: true }, p)].filter(Boolean).join(' · ');
   return `<article class="place live">
     <div class="place-head"><div class="place-title"><h3>${esc(p.name)}</h3><p class="meta">${meta}</p></div></div>
     ${tier ? `<p class="halal-line">${tier}</p>` : ''}
@@ -149,7 +172,7 @@ export function liveRow(p, pos) {
  * A transfer as a ticket: stations with times, the train for each leg, changes, status,
  * and where to book. On the day it marks where you are on the journey.
  */
-export function ticket(t, { date, hours, pax = '' } = {}) {
+export function ticket(t, { date, hours, pax = '', status = t.status } = {}) {
   const legs = t.legs?.length ? t.legs : [{ dep: t.time || '', from: t.from, arr: '', to: t.to }];
   let live = t.date === date ? legNow(t, hours) : null;
   // A leg with no departure time (the flight in) can't be placed: don't claim "on board".
@@ -174,13 +197,13 @@ export function ticket(t, { date, hours, pax = '' } = {}) {
 
   const when = t.date === date ? 'Today' : fmtDate(t.date, { weekday: 'short', day: 'numeric', month: 'short' });
   return `<article class="ticket">
-    <div class="ticket-head"><span>${esc(MODE[t.mode] || 'Transfer')} · ${esc(when)}</span>${statusTag(t.status)}</div>
+    <div class="ticket-head"><span>${esc(MODE[t.mode] || 'Transfer')} · ${esc(when)}</span>${statusTag(status)}</div>
     ${t.title ? `<h3 class="ticket-title">${esc(t.title)}</h3>` : ''}
     <ol class="route">${route}</ol>
     <div class="perf" aria-hidden="true"></div>
     <div class="ticket-foot">
       ${t.alt ? `<p><span class="k">Alternative</span> ${esc(t.alt)}</p>` : ''}
-      ${t.book_on ? `<p><span class="k">${t.status === 'booked' || t.status === 'paid' ? 'Booked on' : 'Book on'}</span> ${linkDomains(t.book_on)}</p>` : ''}
+      ${t.book_on ? `<p><span class="k">${status === 'booked' || status === 'paid' ? 'Booked on' : 'Book on'}</span> ${linkDomains(t.book_on)}</p>` : ''}
       ${t.note ? `<p class="note">${esc(t.note)}</p>` : ''}
       ${pax ? `<p class="pax"><span class="k">Passengers</span> ${esc(pax)}</p>` : ''}
     </div>
@@ -196,8 +219,9 @@ export function openSheet(html, onClick) {
     if (e.target === el || e.target.closest('[data-close]')) return closeSheet();
     onClick?.(e);
   };
+  openLayer(closeSheet);
 }
-export function closeSheet() { const el = sheetEl(); el.hidden = true; el.innerHTML = ''; }
+export function closeSheet() { const el = sheetEl(); el.hidden = true; el.innerHTML = ''; dropLayer(closeSheet); }
 
 /** Full-screen card to hold up to someone (taxi driver, waiter): big text, screen kept awake. */
 export async function showFull(html) {
@@ -210,38 +234,37 @@ export async function showFull(html) {
   const btn = el.querySelector('button.btn');
   // Close must work straight away, even if the phone is slow to grant (or never grants) the wake lock.
   let lock = null, closed = false;
-  btn.onclick = () => { closed = true; lock?.release?.(); el.remove(); };
+  const close = () => { closed = true; lock?.release?.(); el.remove(); dropLayer(close); };
+  btn.onclick = close;
   btn.focus();
+  openLayer(close);
   try { lock = await navigator.wakeLock?.request('screen'); } catch { /* optional */ }
   if (closed) lock?.release?.();
 }
 
 /** The phrases of one group (food, prayer) in the stop's language, folded away until needed. */
-export function phraseBlock(help, group, country, { open = false } = {}) {
+export function phraseBlock(help, group, country) {
   const lang = help?.languages?.[country];
   const list = (help?.phrases?.[group] || []).map((p, i) => ({ p, i })).filter(({ p }) => lang && p[lang.code]);
   if (!list.length) return '';
-  return `<details class="fold phrasebook"${open ? ' open' : ''}>
+  return `<details class="fold phrasebook" data-k="phrases">
     <summary><span class="f-date">Phrases</span><span class="f-route">Say it in ${esc(lang.name)}</span><span class="f-time">Tap one to show it full screen</span></summary>
     <ul class="phrases">${list.map(({ p, i }) => `<li><button type="button" data-phrase="${esc(group)}:${i}">
       <b lang="${esc(lang.code)}">${esc(p[lang.code])}</b><span>${esc(p.en)}</span></button></li>`).join('')}</ul>
   </details>`;
 }
 
-/** Wires the buttons from phraseBlock: tap shows the phrase big, in the local language. */
-export function bindPhrases(root, help, country) {
-  const lang = help?.languages?.[country];
-  root.querySelectorAll('[data-phrase]').forEach(b => b.onclick = () => {
-    const [group, i] = b.dataset.phrase.split(':');
-    const p = help.phrases[group]?.[+i];
-    if (!p || !lang) return;
-    showFull(`<p class="ask">${esc(lang.name)}</p><p class="say" lang="${esc(lang.code)}">${esc(p[lang.code])}</p><p class="en">${esc(p.en)}</p>`);
-  });
+/** Shows one phrase big, in the local language. id: "food:0", from a phraseBlock button. */
+export function showPhrase(help, id, country) {
+  const lang = help?.languages?.[country], [group, i] = id.split(':');
+  const p = help?.phrases?.[group]?.[+i];
+  if (p && lang) showFull(`<p class="ask">${esc(lang.name)}</p><p class="say" lang="${esc(lang.code)}">${esc(p[lang.code])}</p><p class="en">${esc(p.en)}</p>`);
 }
 
 let toastTimer;
 export function toast(msg, action) {
   const el = document.getElementById('toast');
+  if (!action && !el.hidden && el.querySelector('button')) return; // don't cover a button you may want to press
   el.innerHTML = `<span>${esc(msg)}</span>${action ? `<button type="button">${esc(action.label)}</button>` : ''}`;
   el.hidden = false;
   if (action) el.querySelector('button').onclick = () => { el.hidden = true; action.fn(); };
